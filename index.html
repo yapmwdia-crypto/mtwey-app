@@ -76,8 +76,9 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 16px;
-            padding-bottom: max(16px, env(safe-area-inset-bottom));
+            padding: 18px;
+            padding-top: max(18px, calc(env(safe-area-inset-top, 0px) + 12px));
+            padding-bottom: max(18px, calc(env(safe-area-inset-bottom, 0px) + 12px));
             background:
                 radial-gradient(ellipse 80% 60% at 50% 0%, #FBF8F1 0%, transparent 65%),
                 radial-gradient(circle at 85% 90%, rgba(158, 123, 46, 0.08) 0%, transparent 45%),
@@ -124,53 +125,92 @@
                 inset: 6px;
                 border-radius: 8px;
             }
+            /* v5.5 A안: landing card keeps a delicate double antique-gold frame + outer margin */
+            .editorial-sheet.is-intro {
+                width: calc(100% - 16px);
+                margin: 8px;
+                min-height: calc(100dvh - 16px);
+                border: 1.5px solid rgba(158, 123, 46, 0.86);
+                border-radius: 7px;
+                box-shadow: 0 14px 34px rgba(45, 34, 20, 0.12);
+            }
+            .editorial-sheet.is-intro::before {
+                inset: 7px;
+                border-color: rgba(158, 123, 46, 0.42);
+                border-radius: 4px;
+            }
         }
 
         header {
             position: relative;
             z-index: 2;
-            padding: 22px 34px 14px;
-            padding-top: max(22px, env(safe-area-inset-top));
+            padding: calc(24px + env(safe-area-inset-top, 0px)) 34px 8px;
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: space-between;
-            border-bottom: 1px solid var(--gold-line-soft);
             gap: 12px;
         }
 
         .brand-mark {
             display: flex;
-            align-items: baseline;
-            gap: 12px;
-            flex-wrap: wrap;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+            min-width: 0;
         }
 
         .brand-title {
             font-family: 'Bodoni Moda', 'Hahmlet', Georgia, serif;
-            font-size: 24px;
-            font-weight: 600;
-            letter-spacing: 5px;
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: 2px;
             color: var(--ink);
             line-height: 1;
         }
 
-        .brand-dot {
+        .brand-ornament {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            width: 132px;
+            max-width: 100%;
             color: var(--gold);
-            font-size: 10px;
+            font-size: 7px;
+            line-height: 1;
+        }
+
+        .brand-ornament::before,
+        .brand-ornament::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(158, 123, 46, 0.72));
+        }
+
+        .brand-ornament::after {
+            background: linear-gradient(90deg, rgba(158, 123, 46, 0.72), transparent);
+        }
+
+        .brand-ornament i {
+            font-style: normal;
+            display: block;
+            transform: translateY(-0.5px);
         }
 
         .brand-subtitle {
-            font-size: 12.5px;
-            color: var(--ink-muted);
-            font-weight: 400;
-            letter-spacing: 0.3px;
+            font-family: 'Hahmlet', 'Pretendard', serif;
+            font-size: 13px;
+            color: var(--ink-soft);
+            font-weight: 500;
+            letter-spacing: 0.2px;
         }
 
         .header-right {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             flex-shrink: 0;
+            padding-top: 6px;
         }
 
         .step-indicator {
@@ -184,16 +224,20 @@
         .btn-chip {
             font-family: 'Pretendard', sans-serif;
             font-size: 12px;
+            font-weight: 500;
             color: var(--ink-soft);
-            border: 1px solid var(--gold-line);
+            border: 1px solid rgba(158, 123, 46, 0.18);
             padding: 7px 14px;
             min-height: 36px;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.5);
+            background: #FFFDF9;
+            box-shadow: 0 3px 8px rgba(45, 34, 20, 0.08), 0 1px 2px rgba(45, 34, 20, 0.05);
             cursor: pointer;
-            transition: background 0.16s, transform 0.1s;
+            white-space: nowrap;
+            transition: background 0.16s, transform 0.1s, box-shadow 0.16s;
         }
 
+        .btn-chip:hover { background: #FFFFFF; box-shadow: 0 5px 12px rgba(45, 34, 20, 0.11); }
         .btn-chip:active { transform: scale(0.96); background: rgba(158, 123, 46, 0.12); }
         .btn-chip.hidden { display: none; }
 
@@ -224,10 +268,16 @@
         }
 
         @media (max-width: 640px) {
-            header { padding: 20px 20px 12px; padding-top: max(20px, env(safe-area-inset-top)); }
-            .progress-track { margin: 0 20px; }
+            header { padding: calc(22px + env(safe-area-inset-top, 0px)) 16px 6px; }
+            .progress-track { margin: 0 16px; }
             .screen-stage { padding: 30px 18px max(28px, calc(20px + env(safe-area-inset-bottom))); }
-            .brand-title { font-size: 20px; letter-spacing: 4px; }
+            .brand-mark { gap: 4px; }
+            .brand-title { font-size: 25px; letter-spacing: 1.5px; }
+            .brand-ornament { width: 108px; }
+            .brand-subtitle { font-size: 11px; }
+            .header-right { gap: 6px; padding-top: 3px; }
+            .step-indicator { font-size: 12px; letter-spacing: 1px; }
+            .btn-chip { font-size: 10.5px; padding: 6px 10px; min-height: 33px; }
             .quiz-head { margin-top: 10px; padding-top: 6px; }
         }
 
@@ -270,121 +320,138 @@
             background: linear-gradient(90deg, var(--gold-line), transparent);
         }
 
-        /* ── INTRO ── */
-        .intro-grid {
-            display: grid;
-            grid-template-columns: 0.92fr 1.08fr;
-            gap: 38px;
-            align-items: center;
-            flex: 1;
-            max-width: 900px;
-            width: 100%;
-            margin: 0 auto;
+        /* ── v5.5 A안: Editorial Landing (hero flatlay + E-2 seal stamp) ── */
+        .editorial-sheet.is-intro {
+            max-width: 880px;
+            min-height: min(672px, calc(100dvh - 36px));
+            border: 1.5px solid rgba(158, 123, 46, 0.86);
         }
 
-        @media (max-width: 780px) {
-            .intro-grid { grid-template-columns: 1fr; gap: 20px; }
+        .editorial-sheet.is-intro::before {
+            inset: 7px;
+            border-color: rgba(158, 123, 46, 0.42);
         }
 
-        .gallery-arch {
-            border-radius: 999px 999px 14px 14px;
-            border: 1px solid var(--gold-line);
-            background:
-                radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.92) 0%, rgba(242, 234, 219, 0.95) 62%, rgba(232, 222, 203, 0.95) 100%);
-            padding: 36px 24px 28px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            text-align: center;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 12px 30px rgba(45, 34, 20, 0.06);
+        .editorial-sheet.is-intro .screen-stage {
+            padding: 10px 38px max(20px, calc(12px + env(safe-area-inset-bottom, 0px)));
         }
 
-        .gallery-arch::before {
-            content: '';
-            position: absolute;
-            inset: 8px;
-            border-radius: 999px 999px 10px 10px;
-            border: 1px solid var(--gold-line-soft);
+        .editorial-sheet.is-intro .progress-track {
+            opacity: 0;
             pointer-events: none;
         }
 
-        .gallery-arch svg {
-            width: min(172px, 44vw);
-            height: min(172px, 44vw);
-            filter: drop-shadow(0 16px 20px rgba(45, 34, 20, 0.16));
-            animation: floatGem 4.8s ease-in-out infinite;
+        .intro-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+            grid-template-areas:
+                "hero desk"
+                "footer footer";
+            grid-template-rows: auto auto;
+            align-content: center;
+            column-gap: 44px;
+            row-gap: 18px;
+            align-items: center;
+            flex: 1;
+            width: 100%;
+            max-width: 792px;
+            margin: 0 auto;
+            padding: 4px 0 0;
         }
 
-        @keyframes floatGem {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-5px); }
+        .hero-showcase {
+            grid-area: hero;
+            position: relative;
+            width: 100%;
+            max-width: 430px;
+            margin: 12px auto 0;
+            justify-self: center;
         }
 
-        .vitrine-caption {
-            font-family: 'Bodoni Moda', Georgia, serif;
-            font-size: 14px;
-            color: var(--ink);
-            margin-top: 10px;
-            letter-spacing: 0.8px;
+        .hero-frame {
+            position: relative;
+            background: #FFFDF9;
+            padding: 8px;
+            border: 1px solid rgba(158, 123, 46, 0.2);
+            border-radius: 3px;
+            box-shadow:
+                0 18px 38px rgba(45, 34, 20, 0.17),
+                0 3px 8px rgba(45, 34, 20, 0.08);
         }
 
-        .vitrine-sub {
-            font-size: 12px;
-            color: var(--ink-muted);
-            margin-top: 4px;
+        .hero-photo {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: 1px;
+            background: #EFE7D8;
+            user-select: none;
+            -webkit-user-drag: none;
         }
 
-        @media (max-width: 780px) {
-            .gallery-arch { padding: 20px 18px 16px; border-radius: 14px; }
-            .gallery-arch::before { border-radius: 10px; }
-            .gallery-arch svg { width: 108px; height: 108px; }
+        .hero-seal {
+            position: absolute;
+            top: -21px;
+            right: -19px;
+            width: 104px;
+            height: 104px;
+            object-fit: contain;
+            transform: rotate(8deg);
+            transform-origin: 50% 50%;
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-drag: none;
+            filter: drop-shadow(0 5px 9px rgba(120, 24, 18, 0.22));
         }
 
         .intro-desk {
+            grid-area: desk;
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 22px;
+            min-width: 0;
         }
 
+        .intro-headline { text-align: center; }
+
         .intro-headline h1 {
-            font-size: clamp(24px, 3.2vw, 33px);
-            font-weight: 600;
-            line-height: 1.4;
+            font-size: clamp(25px, 2.9vw, 34px);
+            font-weight: 700;
+            line-height: 1.32;
             color: var(--ink);
-            letter-spacing: -0.4px;
+            letter-spacing: -0.7px;
             word-break: keep-all;
         }
 
         .intro-headline p {
             font-family: 'Pretendard', sans-serif;
             font-size: 14px;
-            color: var(--ink-muted);
+            color: var(--ink-soft);
             margin-top: 10px;
-            line-height: 1.65;
+            line-height: 1.55;
+            letter-spacing: -0.1px;
             word-break: keep-all;
+            text-wrap: balance;
         }
 
         .form-block {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 14px;
         }
 
         .form-label {
             font-family: 'Pretendard', sans-serif;
             display: flex;
             justify-content: space-between;
-            font-size: 12.5px;
-            font-weight: 600;
-            color: var(--ink-soft);
-            margin-bottom: 8px;
-        }
-
-        .form-label span:last-child {
-            font-weight: 400;
-            color: var(--ink-muted);
+            align-items: baseline;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 6px;
+            letter-spacing: -0.1px;
         }
 
         .gender-grid {
@@ -394,48 +461,55 @@
         }
 
         .gender-btn {
-            background: var(--paper-white);
-            border: 1px solid var(--gold-line-soft);
-            border-radius: 10px;
-            padding: 14px;
+            background: #FFFFFF;
+            border: 1px solid rgba(31, 27, 23, 0.16);
+            border-radius: 8px;
+            padding: 10px 12px;
             min-height: 52px;
-            color: var(--ink-soft);
-            font-size: 15.5px;
+            color: var(--ink);
+            font-family: 'Pretendard', sans-serif;
+            font-size: 15px;
             font-weight: 500;
             cursor: pointer;
-            transition: background 0.16s, border-color 0.16s, color 0.16s, transform 0.1s;
+            box-shadow: 0 2px 5px rgba(45, 34, 20, 0.05);
+            transition: background 0.16s, border-color 0.16s, color 0.16s, transform 0.1s, box-shadow 0.16s;
         }
 
+        .gender-btn:hover { border-color: rgba(158, 123, 46, 0.55); }
         .gender-btn:active { transform: scale(0.98); }
 
         .gender-btn.active {
-            background: var(--ink);
-            border-color: var(--ink);
-            color: #FAF6EE;
+            background: #261D14;
+            border-color: #261D14;
+            color: #FBF7EF;
             font-weight: 600;
+            box-shadow: 0 4px 10px rgba(38, 29, 20, 0.22);
         }
+
+        .birth-wrap { position: relative; }
 
         .birth-input {
             width: 100%;
-            background: var(--paper-white);
-            border: 1px solid var(--gold-line);
-            border-radius: 10px;
-            padding: 14px 16px;
-            min-height: 56px;
-            font-family: 'Bodoni Moda', 'Hahmlet', serif;
-            font-size: 23px;
+            background: #FFFFFF;
+            border: 1px solid rgba(31, 27, 23, 0.16);
+            border-radius: 8px;
+            padding: 10px 48px 10px 16px;
+            min-height: 54px;
+            font-family: 'Bodoni Moda', 'Hahmlet', 'Pretendard', sans-serif;
+            font-size: 24px;
             font-weight: 600;
             color: var(--ink);
-            text-align: center;
-            letter-spacing: 6px;
+            text-align: left;
+            letter-spacing: 1.5px;
             outline: none;
+            box-shadow: 0 2px 5px rgba(45, 34, 20, 0.04);
             transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         .birth-input::placeholder {
-            color: #B4A795;
-            letter-spacing: 5px;
-            font-weight: 400;
+            color: #B9AE9D;
+            letter-spacing: 1.5px;
+            font-weight: 500;
         }
 
         .birth-input:focus {
@@ -448,17 +522,171 @@
             box-shadow: 0 0 0 3px rgba(176, 58, 46, 0.12);
         }
 
+        .birth-icon {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 21px;
+            height: 21px;
+            color: #9C8F7C;
+            pointer-events: none;
+        }
+
         .field-hint {
             font-family: 'Pretendard', sans-serif;
-            font-size: 12.5px;
+            font-size: 11px;
             color: var(--ink-muted);
-            margin-top: 8px;
-            min-height: 18px;
-            text-align: center;
+            margin-top: 5px;
+            min-height: 15px;
+            line-height: 1.4;
+            text-align: left;
         }
 
         .field-hint.error { color: var(--danger); font-weight: 500; }
         .field-hint.ok { color: var(--gold-text); font-weight: 600; }
+
+        .btn-cta {
+            width: 100%;
+            min-height: 54px;
+            padding: 13px 24px;
+            border: 1px solid #8D6A25;
+            border-radius: 8px;
+            background: linear-gradient(180deg, #CCA455 0%, #B68C3D 52%, #A1782C 100%);
+            color: #FFFDF6;
+            font-family: 'Pretendard', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            box-shadow:
+                0 10px 22px rgba(125, 94, 30, 0.26),
+                inset 0 1px 0 rgba(255, 255, 255, 0.36);
+            transition: transform 0.12s, filter 0.18s, box-shadow 0.18s, opacity 0.2s;
+        }
+
+        .btn-cta:hover:not(:disabled) {
+            filter: brightness(1.05) saturate(1.03);
+            box-shadow:
+                0 12px 26px rgba(125, 94, 30, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-cta:active:not(:disabled) {
+            transform: translateY(1px) scale(0.99);
+            filter: brightness(0.96);
+            box-shadow: 0 4px 10px rgba(125, 94, 30, 0.22);
+        }
+
+        .btn-cta:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px;
+        }
+
+        .btn-cta:disabled {
+            background: linear-gradient(180deg, #DDCFAE 0%, #D2C29C 100%);
+            border-color: #C8B78F;
+            color: #FFFAEE;
+            box-shadow: none;
+            cursor: not-allowed;
+            opacity: 0.86;
+        }
+
+        .intro-footer {
+            grid-area: footer;
+            text-align: center;
+            font-family: 'Hahmlet', 'Bodoni Moda', Georgia, serif;
+            font-size: 11px;
+            letter-spacing: 0.2px;
+            color: var(--ink-muted);
+            padding-bottom: 2px;
+        }
+
+        @media (max-width: 780px) {
+            .intro-layout {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                justify-content: flex-start;
+                gap: 0;
+                max-width: 400px;
+                margin: 0 auto;
+                padding: 0;
+                flex: 1;
+            }
+            .hero-showcase {
+                width: min(100%, 316px);
+                margin: auto auto 0;
+            }
+            .hero-frame { padding: 7px; }
+            .hero-seal {
+                top: -17px;
+                right: -12px;
+                width: 86px;
+                height: 86px;
+            }
+            .intro-desk {
+                gap: 0;
+                margin-top: 16px;
+            }
+            .intro-headline h1 {
+                font-size: 25px;
+                line-height: 1.3;
+                letter-spacing: -0.6px;
+            }
+            .intro-headline p {
+                font-size: 11.2px;
+                line-height: 1.5;
+                margin-top: 6px;
+                padding: 0 2px;
+            }
+            .form-block {
+                margin-top: 16px;
+                gap: 12px;
+            }
+            .form-label {
+                font-size: 12px;
+                margin-bottom: 5px;
+            }
+            .gender-grid { gap: 8px; }
+            .gender-btn {
+                min-height: 46px;
+                padding: 8px 10px;
+                font-size: 14.5px;
+                border-radius: 7px;
+            }
+            .birth-input {
+                min-height: 48px;
+                padding: 8px 42px 8px 14px;
+                font-size: 22px;
+                border-radius: 7px;
+            }
+            .birth-icon { width: 19px; height: 19px; right: 12px; }
+            .field-hint { font-size: 10.5px; margin-top: 4px; min-height: 14px; }
+            .btn-cta {
+                margin-top: 12px;
+                min-height: 50px;
+                padding: 11px 20px;
+                font-size: 16px;
+                border-radius: 7px;
+            }
+            .intro-footer {
+                margin-top: 14px;
+                margin-bottom: auto;
+                padding-top: 0;
+                font-size: 10.5px;
+            }
+            .editorial-sheet.is-intro .screen-stage {
+                padding: 6px 16px calc(8px + env(safe-area-inset-bottom, 0px));
+            }
+            .editorial-sheet.is-intro .progress-track { display: none; }
+        }
+
+        @media (max-width: 640px) {
+            .editorial-sheet.is-intro {
+                min-height: calc(100dvh - 16px);
+            }
+        }
 
         /* ── BUTTONS ── */
         .btn-ink {
@@ -1311,14 +1539,6 @@
             #btn-install { display: none !important; }
         }
 
-        @media (max-width: 640px) {
-            header { flex-wrap: wrap; row-gap: 10px; }
-            .brand-mark { flex: 1 1 100%; }
-            .header-right { flex: 1 1 100%; gap: 7px; justify-content: flex-end; }
-            .header-right .step-indicator { margin-right: auto; }
-            .btn-chip { font-size: 11px; padding: 6px 11px; }
-        }
-
         .install-modal {
             position: fixed;
             inset: 0;
@@ -1441,11 +1661,11 @@
 </head>
 <body>
 
-<div class="editorial-sheet" id="app-root">
+<div class="editorial-sheet is-intro" id="app-root">
     <header>
         <div class="brand-mark">
             <div class="brand-title">MTWEY</div>
-            <span class="brand-dot">◆</span>
+            <div class="brand-ornament" aria-hidden="true"><i>◆</i></div>
             <div class="brand-subtitle">나를 채우는 기운 처방소</div>
         </div>
         <div class="header-right">
@@ -1460,27 +1680,25 @@
     </div>
 
     <main class="screen-stage">
-        <!-- STEP 0: INTRO -->
+        <!-- STEP 0: INTRO — v5.5 A안 editorial landing -->
         <section class="view active" id="view-intro">
-            <div class="intro-grid">
-                <div class="gallery-arch" aria-hidden="true">
-                    <div id="intro-gem-preview"></div>
-                    <div class="vitrine-caption">Gold-Edge Natural Stone</div>
-                    <div class="vitrine-sub ui-sans">8종 천연석 · 맞춤 기운 처방</div>
+            <div class="intro-layout">
+                <div class="hero-showcase">
+                    <figure class="hero-frame">
+                        <img class="hero-photo" src="./images/hero_flatlay.jpg" alt="골드 엣지 천연석 키링 3종 플랫레이" decoding="async" fetchpriority="high" draggable="false">
+                    </figure>
+                    <img class="hero-seal" src="./images/seal_giun.png" alt="" aria-hidden="true" decoding="async" draggable="false">
                 </div>
 
                 <div class="intro-desk">
                     <div class="intro-headline">
                         <h1>당신에게 필요한<br>오늘의 기운 한 조각</h1>
-                        <p>생년월일 사주(만세력)의 오행 균형과 지금 마음의 바람을 함께 읽어 가장 잘 어울리는 골드 엣지 원석 키링을 처방해 드립니다.</p>
+                        <p>사주 오행과 지금의 바람으로 나만의 원석 키링을 처방합니다.</p>
                     </div>
 
                     <div class="form-block">
                         <div>
-                            <div class="form-label">
-                                <span>성별</span>
-                                <span>처방 문구 맞춤</span>
-                            </div>
+                            <div class="form-label"><span>성별</span></div>
                             <div class="gender-grid">
                                 <button type="button" class="gender-btn active" id="btn-female" onclick="setGender('여성')">여성</button>
                                 <button type="button" class="gender-btn" id="btn-male" onclick="setGender('남성')">남성</button>
@@ -1488,17 +1706,19 @@
                         </div>
 
                         <div>
-                            <label class="form-label" for="birth-input">
-                                <span>생년월일</span>
-                                <span>양력 8자리</span>
-                            </label>
-                            <input type="tel" inputmode="numeric" class="birth-input" id="birth-input" placeholder="19881230" maxlength="8" oninput="validateIntro()">
+                            <label class="form-label" for="birth-input"><span>생년월일</span></label>
+                            <div class="birth-wrap">
+                                <input type="tel" inputmode="numeric" class="birth-input" id="birth-input" placeholder="19881230" maxlength="8" autocomplete="bday" oninput="validateIntro()">
+                                <svg class="birth-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3.2v3.4M16 3.2v3.4M3.5 10h17"/><path d="M12.6 16.7l4.6-4.6 1.3 1.3-4.6 4.6-1.9.6.6-1.9z"/></svg>
+                            </div>
                             <div class="field-hint" id="birth-hint">실제 달력 날짜로 입력해 주세요 (예: 19881230)</div>
                         </div>
                     </div>
 
-                    <button type="button" class="btn-ink" id="btn-start" onclick="startQuiz()" disabled>처방 진단 시작하기</button>
+                    <button type="button" class="btn-cta" id="btn-start" onclick="startQuiz()" disabled>내 기운 처방받기 <span class="cta-arrow" aria-hidden="true">→</span></button>
                 </div>
+
+                <div class="intro-footer">MTWEY © All rights reserved.</div>
             </div>
         </section>
 
@@ -2230,6 +2450,8 @@
         stopIdleTimer();
         document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
         document.getElementById(id).classList.add('active');
+        const sheet = document.getElementById('app-root');
+        if (sheet) sheet.classList.toggle('is-intro', id === 'view-intro');
     }
 
     function startQuiz() {
@@ -2499,7 +2721,6 @@
     }
 
     // Boot
-    document.getElementById('intro-gem-preview').innerHTML = makeGemSvg('hero', '#d4af37', '#fbf0cf', '#8c691c', '#e285a2', '#73358a');
     initFullscreenButton();
     updateProgress(0);
     window.addEventListener('resize', fitAllStoneNames);
