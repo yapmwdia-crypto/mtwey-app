@@ -866,6 +866,21 @@
             font-weight: 700;
             color: var(--ink);
             letter-spacing: -0.3px;
+            line-height: 1.32;
+        }
+
+        /* 원석 이름의 영문 괄호 부분은 절대 안에서 줄바꿈되지 않도록 한 덩어리로 묶는다.
+           한글과 영문이 한 줄에 다 들어가지 않으면 영문 전체가 한글 밑으로 내려간다. */
+        .stone-en {
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        /* 한 줄에 다 들어가기 빠듯한 긴 이름은 영문 전체를 한글 아래 줄로 내려 준다 (JS 측정으로 판단) */
+        .stone-title.stack-en .stone-en,
+        .showcase-label.stack-en .stone-en,
+        .tie-card-name.stack-en .stone-en {
+            display: block;
         }
 
         .stone-one-liner {
@@ -1839,6 +1854,50 @@
         return { 목: '木', 화: '火', 토: '土', 금: '金', 수: '水' }[el] || '';
     }
 
+    // 원석 이름 "한글 (English Name)"을 한글과 괄호 영문으로 분리한다.
+    // 영문은 <span class="stone-en">로 감싸 괄호 안쪽이 잘리지 않게 통째로 배치한다.
+    function stoneNameParts(name) {
+        const m = String(name).match(/^(.*?)\s*(\([^()]*\))\s*$/);
+        return m ? { ko: m[1], en: m[2] } : { ko: String(name), en: '' };
+    }
+
+    function escHtml(str) {
+        return String(str).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+
+    function stoneNameHtml(name) {
+        const p = stoneNameParts(name);
+        return p.en
+            ? `${escHtml(p.ko)} <span class="stone-en">${escHtml(p.en)}</span>`
+            : escHtml(p.ko);
+    }
+
+    // 한 줄에 다 들어가지 않거나 들어가더라도 아슬아슬하게 긴 이름(예: 라피스라줄리)은
+    // 영문 괄호 전체를 한글 아래 줄로 내려 두 줄로 정돈한다.
+    function fitStoneName(el) {
+        if (!el) return;
+        const span = el.querySelector('.stone-en');
+        if (!span) return;
+        el.classList.remove('stack-en');
+        const parent = el.parentElement;
+        const avail = Math.max(el.clientWidth, parent ? parent.clientWidth : 0);
+        if (!avail) return;
+        let w = span.getBoundingClientRect().width;
+        const node = span.previousSibling;
+        if (node && node.nodeType === 3) {
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            w += range.getBoundingClientRect().width;
+        }
+        if (w > avail * 0.85) el.classList.add('stack-en');
+    }
+
+    function fitAllStoneNames() {
+        fitStoneName(document.getElementById('res-stone-name'));
+        fitStoneName(document.getElementById('res-photo-name'));
+        document.querySelectorAll('.tie-card-name').forEach(fitStoneName);
+    }
+
     function initFullscreenButton() {
         const supported = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
         if (supported) document.getElementById('btn-fullscreen').classList.remove('hidden');
@@ -2138,10 +2197,11 @@
             card.innerHTML = `
                 <div class="tie-swatch" style="background:${s.color}"></div>
                 <div class="tie-card-title">${s.badge}</div>
-                <div class="tie-card-name">${s.name}</div>
+                <div class="tie-card-name">${stoneNameHtml(s.name)}</div>
                 <div class="tie-card-copy">${s.oneLiner}</div>`;
             card.onclick = () => showResult(k);
             container.appendChild(card);
+            fitStoneName(card.querySelector('.tie-card-name'));
         });
     }
 
@@ -2176,7 +2236,8 @@
             ? `부족해 채우면 좋은 기운: ${ohengResult.weakEl}(${getHanja(ohengResult.weakEl)})`
             : '';
         document.getElementById('res-badge').innerText = `${s.badge} · ${s.element}(${getHanja(s.element)})`;
-        document.getElementById('res-stone-name').innerText = s.name;
+        document.getElementById('res-stone-name').innerHTML = stoneNameHtml(s.name);
+        fitStoneName(document.getElementById('res-stone-name'));
         document.getElementById('res-one-liner').innerText = s.oneLiner;
         document.getElementById('res-desc').innerText = s.desc;
 
@@ -2209,10 +2270,14 @@
         const stonePhoto = document.getElementById('res-stone-photo');
         stonePhoto.src = s.photo;
         stonePhoto.alt = `${s.name} 골드 엣지 천연석 키링 실물 사진`;
-        document.getElementById('res-photo-name').innerText = s.name;
+        document.getElementById('res-photo-name').innerHTML = stoneNameHtml(s.name);
+        fitStoneName(document.getElementById('res-photo-name'));
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => { fitStoneName(document.getElementById('res-stone-name')); fitStoneName(document.getElementById('res-photo-name')); });
+        }
         document.getElementById('res-story-title').innerText = s.storyTitle;
         document.getElementById('res-story').innerText = s.story;
-        const altName = stoneDatabase[s.alt].name.split(' ')[0];
+        const altName = stoneNameParts(stoneDatabase[s.alt].name).ko;
         document.getElementById('btn-alt-stone').innerText = `품절 시 대체 기운 (${altName})`;
 
         startIdleTimer();
@@ -2265,6 +2330,8 @@
     document.getElementById('intro-gem-preview').innerHTML = makeGemSvg('hero', '#d4af37', '#fbf0cf', '#8c691c', '#e285a2', '#73358a');
     initFullscreenButton();
     updateProgress(0);
+    window.addEventListener('resize', fitAllStoneNames);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAllStoneNames);
 
     // ── PWA: install chip, in-page install guide, service worker ──
     let deferredInstallPrompt = null;
