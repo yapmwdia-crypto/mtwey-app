@@ -1145,6 +1145,164 @@
             margin-top: 8px;
         }
 
+        /* ── v5.3: 처방전 이미지 저장 (gold save button · toast · preview sheet) ── */
+        .btn-gold {
+            width: 100%;
+            min-height: 54px;
+            padding: 15px 28px;
+            border: 1px solid #8B6B24;
+            border-radius: 10px;
+            background: linear-gradient(180deg, #C9A555 0%, #A98533 48%, #8B6B24 100%);
+            color: #FFFBF1;
+            font-family: 'Pretendard', sans-serif;
+            font-size: 15.5px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(125, 94, 30, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            text-decoration: none;
+            transition: transform 0.12s, filter 0.18s, opacity 0.2s;
+        }
+
+        .btn-gold svg { width: 18px; height: 18px; flex: 0 0 auto; }
+        .btn-gold:active:not(:disabled) { transform: scale(0.985); filter: brightness(0.95); }
+        .btn-gold:disabled { opacity: 0.72; cursor: progress; }
+        .btn-gold.inline { width: auto; min-width: 224px; }
+        .btn-gold[hidden] { display: none; }
+
+        .action-btns {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 10px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+        .action-btns .btn-gold, .action-btns .btn-ink { flex: 0 1 auto; }
+
+        .card-toast {
+            position: fixed;
+            left: 50%;
+            top: max(14px, calc(env(safe-area-inset-top) + 10px));
+            transform: translate(-50%, -14px);
+            z-index: 120;
+            width: max-content;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            max-width: calc(100vw - 28px);
+            padding: 11px 12px 11px 18px;
+            border-radius: 999px;
+            background: rgba(31, 27, 23, 0.93);
+            color: #FAF6EE;
+            font-family: 'Pretendard', sans-serif;
+            font-size: 13.5px;
+            font-weight: 600;
+            line-height: 1.4;
+            box-shadow: 0 14px 34px rgba(31, 27, 23, 0.3);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s, transform 0.22s;
+        }
+        .card-toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+        .card-toast #card-toast-text { word-break: keep-all; }
+        .card-toast button {
+            font-family: 'Pretendard', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: #F1D48A;
+            background: rgba(241, 212, 138, 0.14);
+            border: 1px solid rgba(241, 212, 138, 0.42);
+            border-radius: 999px;
+            padding: 6px 13px;
+            min-height: 36px;
+            cursor: pointer;
+            white-space: nowrap;
+            flex: 0 0 auto;
+        }
+        .card-toast button[hidden] { display: none; }
+
+        .card-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 110;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            padding-bottom: max(16px, env(safe-area-inset-bottom));
+            background: rgba(31, 27, 23, 0.52);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+            animation: paperFade 0.2s ease-out;
+        }
+        .card-modal[hidden] { display: none; }
+
+        .card-sheet {
+            position: relative;
+            width: min(440px, 100%);
+            max-height: calc(100dvh - 32px);
+            display: flex;
+            flex-direction: column;
+            background:
+                radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.8) 0%, transparent 48%),
+                linear-gradient(180deg, #FAF6EE 0%, #F3EDE0 100%);
+            border: 1px solid var(--gold-line);
+            border-radius: 18px;
+            box-shadow: 0 28px 70px rgba(45, 34, 20, 0.3);
+            padding: 22px 18px 18px;
+            text-align: center;
+        }
+        .card-sheet::before {
+            content: '';
+            position: absolute;
+            inset: 7px;
+            border: 1px solid var(--gold-line-soft);
+            border-radius: 12px;
+            pointer-events: none;
+        }
+        .card-sheet-ornament { font-size: 10px; color: var(--gold); margin-bottom: 5px; }
+        .card-sheet h3 { font-size: 20px; font-weight: 700; color: var(--ink); letter-spacing: -0.2px; position: relative; }
+        .card-sheet-lead {
+            font-family: 'Pretendard', sans-serif;
+            font-size: 13px;
+            color: var(--ink-muted);
+            line-height: 1.55;
+            margin-top: 6px;
+            word-break: keep-all;
+            position: relative;
+        }
+        .card-sheet-preview {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 0;
+            margin: 14px 0 14px;
+            flex: 1 1 auto;
+            overflow: hidden;
+        }
+        .card-sheet-preview img {
+            display: block;
+            max-width: 100%;
+            max-height: min(60dvh, 620px);
+            width: auto;
+            height: auto;
+            border-radius: 12px;
+            border: 1px solid var(--gold-line-soft);
+            box-shadow: 0 12px 28px rgba(45, 34, 20, 0.2);
+            background: #F3ECD8;
+            -webkit-touch-callout: default;
+            user-select: auto;
+        }
+        .card-sheet-actions { position: relative; display: flex; flex-direction: column; gap: 8px; }
+        .card-sheet-actions .btn-gold { min-height: 50px; font-size: 15px; }
+        .card-sheet-actions .btn-ghost { min-height: 46px; font-size: 14px; }
+
         /* ── PWA: home screen install chip + modal ── */
         @media (display-mode: standalone) {
             #btn-install { display: none !important; }
@@ -1466,13 +1624,39 @@
             </div>
 
             <div class="action-bar">
-                <button type="button" class="btn-ink inline" onclick="restartApp()">새로운 진단 시작하기</button>
+                <div class="action-btns">
+                    <button type="button" class="btn-gold inline" id="btn-save-card" onclick="handleSaveCardClick()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+                        <span id="btn-save-card-label">처방전 이미지 저장</span>
+                    </button>
+                    <button type="button" class="btn-ink inline" onclick="restartApp()">새로운 진단 시작하기</button>
+                </div>
             </div>
             <div class="idle-note" id="idle-note">60초 후 자동으로 처음 화면으로 돌아갑니다.</div>
         </section>
     </main>
 </div>
 
+
+<!-- v5.3: 처방전 이미지 미리보기 시트 + 저장 알림 -->
+<div class="card-modal" id="card-modal" role="dialog" aria-modal="true" aria-labelledby="card-modal-title" hidden>
+    <div class="card-sheet">
+        <div class="card-sheet-ornament">◆</div>
+        <h3 id="card-modal-title">처방전 이미지가 준비되었습니다</h3>
+        <p class="card-sheet-lead" id="card-sheet-lead">이미지를 길게 눌러 저장하실 수도 있어요.</p>
+        <div class="card-sheet-preview">
+            <img id="card-preview-img" alt="MTWEY 기운 처방전 이미지 미리보기">
+        </div>
+        <div class="card-sheet-actions">
+            <button type="button" class="btn-gold" id="btn-card-share" hidden>공유 / 사진에 저장</button>
+            <button type="button" class="btn-ghost" onclick="closeCardModal()">닫기</button>
+        </div>
+    </div>
+</div>
+<div class="card-toast" id="card-toast" role="status" aria-live="polite">
+    <span id="card-toast-text"></span>
+    <button type="button" id="card-toast-preview" onclick="openCardPreviewFromToast()" hidden>미리보기</button>
+</div>
 
 <!-- PWA: in-page install guide modal (no alert/confirm) -->
 <div class="install-modal" id="install-modal" role="dialog" aria-modal="true" aria-labelledby="install-modal-title" hidden>
@@ -2281,6 +2465,9 @@
         document.getElementById('btn-alt-stone').innerText = `품절 시 대체 기운 (${altName})`;
 
         startIdleTimer();
+        clearTimeout(cardPrewarmTimer);
+        prescriptionCardCache = null;
+        cardPrewarmTimer = setTimeout(prewarmPrescriptionCard, 420);
     }
 
     function switchToAlt() {
@@ -2311,6 +2498,8 @@
         clearAdvanceTimer();
         isAdvancing = false;
         stopIdleTimer();
+        hideCardToast();
+        clearTimeout(cardPrewarmTimer);
         userData = { gender: '여성', birthdate: '' };
         ohengResult = null;
         currentStep = 0;
@@ -2332,6 +2521,798 @@
     updateProgress(0);
     window.addEventListener('resize', fitAllStoneNames);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAllStoneNames);
+
+    // ── v5.3: 처방전 이미지 저장 — 1080×1720 고화질 PNG (100% 오프라인 canvas, 외부 CDN·CORS 없음) ──
+    const CARD_W = 1080;
+    const CARD_H = 1720;
+    const CARD_PAD_X = 72;
+    const CARD_CX = CARD_W / 2;
+    const CARD_BOTTOM = CARD_H - 58; // inner hairline(40) + 18px 여백
+    const CARD_SERIF = "'Hahmlet', 'Noto Serif CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', Georgia, serif";
+    const CARD_SANS = "'Pretendard', 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
+    const CARD_DISPLAY = "'Bodoni Moda', 'Hahmlet', Georgia, serif";
+    const CARD_INK = '#1F1B17';
+    const CARD_INK_SOFT = '#3E362E';
+    const CARD_INK_MUTED = '#6C6052';
+    const CARD_GOLD = '#9E7B2E';
+    const CARD_GOLD_TEXT = '#7D5E1E';
+    const CARD_SEAL = '#B82920';
+    // 두 줄 길이를 고르게 맞춘 하단 안내 문구
+    const CARD_DISCLAIMER_LINES = [
+        '천연석 특성상 크기·결·미니 칩 컬러는 개체마다 다르며,',
+        '기분 전환·응원용 콘텐츠로 의학적 효능을 보장하지 않습니다.'
+    ];
+
+    function cardRng(seed) {
+        let t = seed >>> 0;
+        return function () {
+            t += 0x6D2B79F5;
+            let r = Math.imul(t ^ (t >>> 15), 1 | t);
+            r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
+            return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+        };
+    }
+
+    function cardRoundRect(g, x, y, w, h, r) {
+        const rr = Math.max(0, Math.min(r, w / 2, h / 2));
+        g.beginPath();
+        g.moveTo(x + rr, y);
+        g.lineTo(x + w - rr, y);
+        g.arcTo(x + w, y, x + w, y + rr, rr);
+        g.lineTo(x + w, y + h - rr);
+        g.arcTo(x + w, y + h, x + w - rr, y + h, rr);
+        g.lineTo(x + rr, y + h);
+        g.arcTo(x, y + h, x, y + h - rr, rr);
+        g.lineTo(x, y + rr);
+        g.arcTo(x, y, x + rr, y, rr);
+        g.closePath();
+    }
+
+    function cardSpacedWidth(g, text, spacing) {
+        let w = 0;
+        for (const ch of text) w += g.measureText(ch).width + spacing;
+        return Math.max(0, w - spacing);
+    }
+
+    function cardDrawSpaced(g, text, x, y, spacing) {
+        const prevAlign = g.textAlign;
+        g.textAlign = 'left';
+        let cx = x;
+        for (const ch of text) {
+            g.fillText(ch, cx, y);
+            cx += g.measureText(ch).width + spacing;
+        }
+        g.textAlign = prevAlign;
+    }
+
+    // 띄어쓰기 단위 줄바꿈(한글 keep-all) — 한 단어가 한 줄보다 길면 글자 단위로 나눈다.
+    function cardWrapWords(g, text, maxWidth) {
+        const words = String(text || '').split(' ');
+        const lines = [];
+        let line = '';
+        const flush = () => { if (line) { lines.push(line); line = ''; } };
+        words.forEach(w => {
+            if (!w) return;
+            const test = line ? line + ' ' + w : w;
+            if (g.measureText(test).width <= maxWidth) { line = test; return; }
+            flush();
+            if (g.measureText(w).width <= maxWidth) { line = w; return; }
+            let chunk = '';
+            for (const ch of w) {
+                if (chunk && g.measureText(chunk + ch).width > maxWidth) { lines.push(chunk); chunk = ch; }
+                else chunk += ch;
+            }
+            line = chunk;
+        });
+        flush();
+        return lines.length ? lines : [''];
+    }
+
+    function cardFadeRule(g, x1, x2, y, centerColor) {
+        const grd = g.createLinearGradient(x1, 0, x2, 0);
+        grd.addColorStop(0, 'rgba(158,123,46,0)');
+        grd.addColorStop(0.5, centerColor || 'rgba(158,123,46,0.45)');
+        grd.addColorStop(1, 'rgba(158,123,46,0)');
+        g.save();
+        g.strokeStyle = grd;
+        g.lineWidth = 1.6;
+        g.beginPath();
+        g.moveTo(x1, y);
+        g.lineTo(x2, y);
+        g.stroke();
+        g.restore();
+    }
+
+    function cardFullRule(g, x, y, w) {
+        g.save();
+        g.strokeStyle = 'rgba(158,123,46,0.30)';
+        g.lineWidth = 1.5;
+        g.beginPath();
+        g.moveTo(x, y);
+        g.lineTo(x + w, y);
+        g.stroke();
+        g.restore();
+    }
+
+    function cardDiamond(g, cx, cy, r, color) {
+        g.save();
+        g.fillStyle = color;
+        g.beginPath();
+        g.moveTo(cx, cy - r);
+        g.lineTo(cx + r, cy);
+        g.lineTo(cx, cy + r);
+        g.lineTo(cx - r, cy);
+        g.closePath();
+        g.fill();
+        g.restore();
+    }
+
+    // 붉은 직인(기운/처방) — 손으로 찍은 듯한 벡터 도장. offscreen 캔버스에 그려 회전 배치한다.
+    function buildCardSealCanvas(size) {
+        const c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        const g = c.getContext('2d');
+        const red = CARD_SEAL;
+        g.strokeStyle = red;
+        g.fillStyle = red;
+        g.lineJoin = 'round';
+
+        cardRoundRect(g, size * 0.055, size * 0.055, size * 0.89, size * 0.89, size * 0.105);
+        g.lineWidth = size * 0.075;
+        g.stroke();
+
+        cardRoundRect(g, size * 0.148, size * 0.148, size * 0.704, size * 0.704, size * 0.04);
+        g.lineWidth = size * 0.016;
+        g.globalAlpha = 0.9;
+        g.stroke();
+        g.globalAlpha = 1;
+
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.font = '800 ' + Math.round(size * 0.30) + 'px ' + CARD_SERIF;
+        const glyphs = [['기', 0.31, 0.345], ['운', 0.69, 0.345], ['처', 0.31, 0.685], ['방', 0.69, 0.685]];
+        glyphs.forEach(([ch, gx, gy]) => g.fillText(ch, gx * size, gy * size));
+
+        // 먹이 살짝 번지고 묻은 듯한 미세한 종이 결 빈틈 (destination-out)
+        const rnd = cardRng(20261231);
+        g.globalCompositeOperation = 'destination-out';
+        const speckCount = Math.round(size * size / 115);
+        for (let i = 0; i < speckCount; i++) {
+            const x = rnd() * size;
+            const y = rnd() * size;
+            const r = (0.35 + rnd() * 1.45) * (size / 140);
+            g.globalAlpha = 0.35 + rnd() * 0.6;
+            g.beginPath();
+            g.arc(x, y, r, 0, Math.PI * 2);
+            g.fill();
+        }
+        for (let i = 0; i < 8; i++) {
+            g.globalAlpha = 0.22 + rnd() * 0.3;
+            g.lineWidth = (0.6 + rnd() * 1.2) * (size / 140);
+            g.beginPath();
+            const x0 = rnd() * size;
+            const y0 = rnd() * size;
+            const len = size * (0.05 + rnd() * 0.16);
+            const ang = rnd() * Math.PI;
+            g.moveTo(x0, y0);
+            g.lineTo(x0 + Math.cos(ang) * len, y0 + Math.sin(ang) * len);
+            g.stroke();
+        }
+        g.globalAlpha = 1;
+        g.globalCompositeOperation = 'source-over';
+        return c;
+    }
+
+    // 결과 화면에 이미 떠 있는 실물 사진(같은 출처 ./images/*.jpg 또는 standalone data URI)을 그대로 디코드해 쓴다.
+    function loadPrescriptionCardPhoto(stone) {
+        return new Promise(resolve => {
+            let settled = false;
+            const done = im => { if (!settled) { settled = true; resolve(im); } };
+            const el = document.getElementById('res-stone-photo');
+            let want = stone.photo;
+            try { want = new URL(stone.photo, document.baseURI).href; } catch (e) { /* keep relative */ }
+            if (el && el.complete && el.naturalWidth > 0 && (el.currentSrc === want || el.src === want)) {
+                done(el);
+                return;
+            }
+            const im = new Image();
+            im.onload = () => {
+                const finish = () => done(im);
+                if (im.decode) im.decode().then(finish).catch(finish);
+                else finish();
+            };
+            im.onerror = () => {
+                // 오프라인 등으로 사진을 못 불러오면 내장 벡터 원석으로 대체해 카드는 완성한다.
+                const svg = new Image();
+                svg.onload = () => done(svg);
+                svg.onerror = () => done(null);
+                svg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(stone.svg);
+            };
+            im.src = stone.photo;
+        });
+    }
+
+    function cardCoverPhoto(g, img, x, y, w, h, r) {
+        const iw = img.naturalWidth || img.width || 1;
+        const ih = img.naturalHeight || img.height || 1;
+        const scale = Math.max(w / iw, h / ih);
+        const sw = w / scale;
+        const sh = h / scale;
+        const sx = (iw - sw) / 2;
+        const sy = (ih - sh) / 2;
+        g.save();
+        cardRoundRect(g, x, y, w, h, r);
+        g.clip();
+        g.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+        g.restore();
+    }
+
+    async function renderPrescriptionCardPng(stoneKey, oheng, birthInfo, gender) {
+        try {
+            if (document.fonts && document.fonts.ready) await document.fonts.ready;
+        } catch (e) { /* fonts.ready unavailable → system fallback */ }
+
+        const stone = stoneDatabase[stoneKey];
+        if (!stone) throw new Error('Unknown stone: ' + stoneKey);
+        const birth = String(birthInfo || userData.birthdate || '');
+        const yy = birth.slice(0, 4);
+        const mm = birth.slice(4, 6);
+        const dd = birth.slice(6, 8);
+        const genderText = gender || userData.gender || '여성';
+        const avail = CARD_W - CARD_PAD_X * 2;
+        const photo = await loadPrescriptionCardPhoto(stone);
+
+        const canvas = document.createElement('canvas');
+        canvas.width = CARD_W;
+        canvas.height = CARD_H;
+        const g = canvas.getContext('2d');
+        g.textBaseline = 'middle';
+
+        // ── 1) 크림 한지 바탕 ──
+        const bg = g.createLinearGradient(0, 0, 0, CARD_H);
+        bg.addColorStop(0, '#FAF6EE');
+        bg.addColorStop(0.5, '#F8F4EC');
+        bg.addColorStop(1, '#F2EBDC');
+        g.fillStyle = bg;
+        g.fillRect(0, 0, CARD_W, CARD_H);
+        let rad = g.createRadialGradient(CARD_W * 0.22, CARD_H * 0.07, 20, CARD_W * 0.22, CARD_H * 0.07, 780);
+        rad.addColorStop(0, 'rgba(255,255,255,0.72)');
+        rad.addColorStop(1, 'rgba(255,255,255,0)');
+        g.fillStyle = rad;
+        g.fillRect(0, 0, CARD_W, CARD_H);
+        rad = g.createRadialGradient(CARD_W * 0.88, CARD_H * 0.93, 20, CARD_W * 0.88, CARD_H * 0.93, 720);
+        rad.addColorStop(0, 'rgba(158,123,46,0.10)');
+        rad.addColorStop(1, 'rgba(158,123,46,0)');
+        g.fillStyle = rad;
+        g.fillRect(0, 0, CARD_W, CARD_H);
+        // 아주 옅은 한지 섬유 결
+        const grain = cardRng(70421);
+        g.save();
+        for (let i = 0; i < 520; i++) {
+            const x = grain() * CARD_W;
+            const y = grain() * CARD_H;
+            const r = 0.6 + grain() * 1.6;
+            g.globalAlpha = 0.02 + grain() * 0.045;
+            g.fillStyle = grain() > 0.5 ? '#8B6B24' : '#FFFFFF';
+            g.beginPath();
+            g.arc(x, y, r, 0, Math.PI * 2);
+            g.fill();
+        }
+        g.restore();
+
+        // ── 2) 앤틱 골드 이중 테두리 ──
+        g.save();
+        cardRoundRect(g, 24, 24, CARD_W - 48, CARD_H - 48, 34);
+        g.strokeStyle = CARD_GOLD;
+        g.lineWidth = 3;
+        g.globalAlpha = 0.9;
+        g.stroke();
+        cardRoundRect(g, 40, 40, CARD_W - 80, CARD_H - 80, 22);
+        g.strokeStyle = 'rgba(158,123,46,0.36)';
+        g.lineWidth = 1.6;
+        g.globalAlpha = 1;
+        g.stroke();
+        g.restore();
+
+        // ── 3) 머리글: MTWEY ◆ 나를 채우는 기운 처방소 ──
+        const brandCy = 86;
+        g.font = '700 34px ' + CARD_DISPLAY;
+        const wBrand = cardSpacedWidth(g, 'MTWEY', 6);
+        g.font = '400 27px ' + CARD_SERIF;
+        const brandKo = '나를 채우는 기운 처방소';
+        const wKo = g.measureText(brandKo).width;
+        const dGap = 18;
+        const diamondW = 16;
+        const brandTotal = wBrand + dGap + diamondW + dGap + wKo;
+        let bx = CARD_CX - brandTotal / 2;
+        g.fillStyle = CARD_INK;
+        g.font = '700 34px ' + CARD_DISPLAY;
+        cardDrawSpaced(g, 'MTWEY', bx, brandCy, 6);
+        bx += wBrand + dGap;
+        cardDiamond(g, bx + diamondW / 2, brandCy, 7, CARD_GOLD);
+        bx += diamondW + dGap;
+        g.font = '400 27px ' + CARD_SERIF;
+        g.fillStyle = CARD_INK_SOFT;
+        g.textAlign = 'left';
+        g.fillText(brandKo, bx, brandCy + 1);
+        cardFadeRule(g, 150, CARD_W - 150, 118);
+
+        // ── 4) 상단: 생년월일·성별 / 만세력 사주 / 보완 기운 + 붉은 직인 ──
+        const infoX = CARD_PAD_X;
+        let y = 128;
+        g.textAlign = 'left';
+        g.font = '500 28px ' + CARD_SANS;
+        g.fillStyle = CARD_INK_MUTED;
+        g.fillText(yy + '.' + mm + '.' + dd + ' · ' + genderText, infoX, y + 18);
+        y += 36;
+        if (oheng) {
+            const pillarsLine = oheng.pillars.year + '년 ' + oheng.pillars.month + '월 ' + oheng.pillars.day + '일';
+            let pSize = 29;
+            g.font = '600 ' + pSize + 'px ' + CARD_SANS;
+            while (pSize > 22 && g.measureText(pillarsLine).width > 720) {
+                pSize -= 1;
+                g.font = '600 ' + pSize + 'px ' + CARD_SANS;
+            }
+            g.fillStyle = CARD_INK_SOFT;
+            g.fillText(pillarsLine, infoX, y + 19);
+        }
+        y += 38;
+        g.font = '700 28px ' + CARD_SANS;
+        g.fillStyle = CARD_SEAL;
+        if (oheng) g.fillText('부족해 채우면 좋은 기운: ' + oheng.weakEl + '(' + getHanja(oheng.weakEl) + ')', infoX, y + 18);
+        y += 38;
+
+        // 직인
+        const sealSize = 140;
+        const sealCx = 916;
+        const sealCy = 176;
+        const seal = buildCardSealCanvas(sealSize);
+        g.save();
+        g.translate(sealCx, sealCy);
+        g.rotate(-7 * Math.PI / 180);
+        g.globalAlpha = 0.94;
+        g.shadowColor = 'rgba(120,24,18,0.18)';
+        g.shadowBlur = 4;
+        g.shadowOffsetY = 2;
+        g.drawImage(seal, -sealSize / 2, -sealSize / 2);
+        g.restore();
+
+        // ── 5) 처방 배지 ──
+        y = 254;
+        g.textAlign = 'center';
+        g.font = '600 30px ' + CARD_SANS;
+        g.fillStyle = CARD_GOLD_TEXT;
+        g.fillText(stone.badge + ' · ' + stone.element + '(' + getHanja(stone.element) + ')', CARD_CX, y + 19);
+        y += 40;
+
+        // ── 6) 원석 이름 (괄호 영문은 통째로, 길면 아래 줄로) ──
+        const nameParts = stoneNameParts(stone.name);
+        const titleSize = 54;
+        const titleLh = 64;
+        g.font = '700 ' + titleSize + 'px ' + CARD_SERIF;
+        let titleLines;
+        if (!nameParts.en) {
+            titleLines = [nameParts.ko];
+        } else {
+            const fullName = nameParts.ko + ' ' + nameParts.en;
+            titleLines = g.measureText(fullName).width <= avail * 0.93 ? [fullName] : [nameParts.ko, nameParts.en];
+        }
+        g.fillStyle = CARD_INK;
+        titleLines.forEach(line => {
+            g.fillText(line, CARD_CX, y + titleLh / 2);
+            y += titleLh;
+        });
+
+        // ── 7) 한 줄 희망 문구 ──
+        y += 4;
+        g.font = '400 29px ' + CARD_SERIF;
+        g.fillStyle = CARD_INK_SOFT;
+        const oneLines = cardWrapWords(g, stone.oneLiner, avail);
+        oneLines.forEach(line => {
+            g.fillText(line, CARD_CX, y + 20);
+            y += 40;
+        });
+
+        // ── 8) 장식 구분선 ◆ ──
+        y += 4;
+        cardFadeRule(g, CARD_CX - 210, CARD_CX - 18, y + 12, 'rgba(158,123,46,0.55)');
+        cardFadeRule(g, CARD_CX + 18, CARD_CX + 210, y + 12, 'rgba(158,123,46,0.55)');
+        cardDiamond(g, CARD_CX, y + 12, 7.5, CARD_GOLD);
+        y += 24;
+
+        // ── 9) 태그 알약 ──
+        y += 2;
+        g.font = '500 25px ' + CARD_SANS;
+        const tagH = 46;
+        const tagPadX = 24;
+        const tagGap = 14;
+        const tagWidths = stone.tags.map(t => g.measureText(t).width + tagPadX * 2);
+        const tagTotal = tagWidths.reduce((a, b) => a + b, 0) + tagGap * (tagWidths.length - 1);
+        let tx = CARD_CX - tagTotal / 2;
+        stone.tags.forEach((t, i) => {
+            const tw = tagWidths[i];
+            cardRoundRect(g, tx, y, tw, tagH, tagH / 2);
+            g.fillStyle = '#F1EBDE';
+            g.fill();
+            g.strokeStyle = 'rgba(158,123,46,0.32)';
+            g.lineWidth = 1.5;
+            g.stroke();
+            g.fillStyle = CARD_INK_SOFT;
+            g.textAlign = 'center';
+            g.fillText(t, tx + tw / 2, y + tagH / 2 + 1);
+            tx += tw + tagGap;
+        });
+        y += tagH;
+
+        // ── 10) 처방 설명 ──
+        y += 8;
+        cardFullRule(g, CARD_PAD_X, y, avail);
+        y += 15;
+        g.font = '400 27px ' + CARD_SERIF;
+        g.fillStyle = CARD_INK_SOFT;
+        g.textAlign = 'center';
+        const descLh = 40;
+        const descLines = cardWrapWords(g, stone.desc, avail - 16);
+        descLines.forEach(line => {
+            g.fillText(line, CARD_CX, y + descLh / 2);
+            y += descLh;
+        });
+        y += 12;
+        cardFullRule(g, CARD_PAD_X, y, avail);
+        y += 1;
+
+        // ── 11) 아래쪽 블록 높이를 먼저 재서 사진 프레임 크기를 정한다 ──
+        const photoTop = y + 12;
+
+        const ohengHeadH = 30;
+        const ohengGap1 = 10;
+        const barH = 14;
+        const barGap = 9;
+        const ohengLabelH = 30;
+        const ohengH = ohengHeadH + ohengGap1 + barH + barGap + ohengLabelH;
+
+        const kickerH = 26;
+        const storyTitleSize = 33;
+        const storyTitleLh = 45;
+        const storyBodySize = 25;
+        const storyLh = 39;
+
+        g.font = '700 ' + storyTitleSize + 'px ' + CARD_SERIF;
+        const storyTitleLines = cardWrapWords(g, stone.storyTitle, avail);
+        g.font = '400 ' + storyBodySize + 'px ' + CARD_SERIF;
+        const storyLines = cardWrapWords(g, stone.story, avail);
+        const storyH = kickerH + 6 + storyTitleLines.length * storyTitleLh + 6 + storyLines.length * storyLh;
+
+        g.font = '400 21px ' + CARD_SANS;
+        const discLh = 31;
+        const discLines = [];
+        CARD_DISCLAIMER_LINES.forEach(part => { cardWrapWords(g, part, avail).forEach(l => discLines.push(l)); });
+        const discH = discLines.length * discLh;
+        const footH = 28;
+
+        const gapPhotoOheng = 16;
+        const gapOhengStory = 14;
+        const gapStoryDisc = 14;
+        const gapDiscFoot = 2;
+        const captionH = 28;
+        const captionGap = 8;
+
+        const bottomH = gapPhotoOheng + ohengH + gapOhengStory + storyH + gapStoryDisc + discH + gapDiscFoot + footH;
+        const roomForPhoto = CARD_BOTTOM - photoTop - bottomH - captionGap - captionH;
+        let frame = Math.floor(Math.min(480, Math.max(260, roomForPhoto)));
+        if (frame % 2) frame -= 1;
+        const slack = CARD_BOTTOM - photoTop - bottomH - captionGap - captionH - frame;
+        const bonus = slack > 0 ? Math.min(18, Math.floor(slack / 5)) : 0;
+
+        // ── 12) 흰 매트 프레임에 담은 실제 원석 상품 사진 ──
+        const photoX = CARD_CX - frame / 2;
+        g.save();
+        g.shadowColor = 'rgba(45,34,20,0.22)';
+        g.shadowBlur = 44;
+        g.shadowOffsetY = 16;
+        cardRoundRect(g, photoX, photoTop, frame, frame, 38);
+        g.fillStyle = '#FFFDF9';
+        g.fill();
+        g.restore();
+        const frameGrad = g.createLinearGradient(0, photoTop, 0, photoTop + frame);
+        frameGrad.addColorStop(0, '#FFFDF9');
+        frameGrad.addColorStop(1, '#F5EFE2');
+        cardRoundRect(g, photoX, photoTop, frame, frame, 38);
+        g.fillStyle = frameGrad;
+        g.fill();
+        g.strokeStyle = 'rgba(158,123,46,0.42)';
+        g.lineWidth = 1.8;
+        g.stroke();
+
+        const photoInset = Math.round(frame * 0.045);
+        const pw = frame - photoInset * 2;
+        const px = photoX + photoInset;
+        const py = photoTop + photoInset;
+        if (photo) {
+            cardCoverPhoto(g, photo, px, py, pw, pw, 26);
+        } else {
+            g.save();
+            cardRoundRect(g, px, py, pw, pw, 26);
+            g.fillStyle = '#F3ECD8';
+            g.fill();
+            cardDiamond(g, CARD_CX, py + pw / 2, pw * 0.16, stone.color);
+            g.restore();
+        }
+        g.save();
+        cardRoundRect(g, px + 4, py + 4, pw - 8, pw - 8, 22);
+        g.strokeStyle = 'rgba(158,123,46,0.22)';
+        g.lineWidth = 1.2;
+        g.stroke();
+        g.restore();
+
+        g.textAlign = 'center';
+        g.font = '400 22px ' + CARD_SANS;
+        g.fillStyle = CARD_INK_MUTED;
+        g.fillText('실물 이미지 (천연석 특성상 모양·결은 개체마다 다름)', CARD_CX, photoTop + frame + captionGap + captionH / 2);
+
+        // ── 13) 만세력 사주 오행(연·월·일 6자) 미니 막대 그래프 ──
+        let by = photoTop + frame + captionGap + captionH + gapPhotoOheng + bonus;
+        const headCy = by + ohengHeadH / 2;
+        g.textAlign = 'left';
+        g.font = '600 26px ' + CARD_SANS;
+        g.fillStyle = CARD_INK_SOFT;
+        g.fillText('만세력 사주 오행(연·월·일 6자)', CARD_PAD_X, headCy);
+        if (oheng) {
+            g.textAlign = 'right';
+            g.font = '700 26px ' + CARD_SANS;
+            g.fillStyle = CARD_GOLD_TEXT;
+            g.fillText(ELEMENT_LABEL[oheng.weakEl] + ' 보완', CARD_W - CARD_PAD_X, headCy);
+        }
+        by += ohengHeadH + ohengGap1;
+
+        const colGap = 18;
+        const colW = (avail - colGap * 4) / 5;
+        ELEMENTS.forEach((el, i) => {
+            const cnt = oheng ? oheng.counts[el] : 0;
+            const cx0 = CARD_PAD_X + i * (colW + colGap);
+            const pct = Math.min(1, Math.max(0.12, cnt / 4));
+            const isLow = !!oheng && el === oheng.weakEl;
+            cardRoundRect(g, cx0, by, colW, barH, barH / 2);
+            g.fillStyle = 'rgba(31,27,23,0.10)';
+            g.fill();
+            const fw = Math.max(barH, colW * pct);
+            cardRoundRect(g, cx0, by, fw, barH, barH / 2);
+            g.fillStyle = ELEMENT_COLOR[el];
+            g.fill();
+            g.font = (isLow ? '700 25px ' : '500 25px ') + CARD_SANS;
+            g.fillStyle = isLow ? CARD_INK : CARD_INK_MUTED;
+            g.textAlign = 'center';
+            g.fillText(el + '(' + getHanja(el) + ') ' + cnt, cx0 + colW / 2, by + barH + barGap + ohengLabelH / 2);
+        });
+        by += barH + barGap + ohengLabelH;
+
+        // ── 14) 이 원석에 담긴 이야기 ──
+        by += gapOhengStory + bonus;
+        const kickText = '이 원석에 담긴 이야기';
+        g.font = '700 24px ' + CARD_SANS;
+        const kw = cardSpacedWidth(g, kickText, 3.4);
+        g.fillStyle = CARD_GOLD_TEXT;
+        cardDrawSpaced(g, kickText, CARD_CX - kw / 2, by + kickerH / 2, 3.4);
+        cardFadeRule(g, CARD_CX - kw / 2 - 106, CARD_CX - kw / 2 - 16, by + kickerH / 2, 'rgba(158,123,46,0.5)');
+        cardFadeRule(g, CARD_CX + kw / 2 + 16, CARD_CX + kw / 2 + 106, by + kickerH / 2, 'rgba(158,123,46,0.5)');
+        by += kickerH + 6;
+
+        g.textAlign = 'left';
+        g.font = '700 ' + storyTitleSize + 'px ' + CARD_SERIF;
+        g.fillStyle = CARD_INK;
+        storyTitleLines.forEach(line => {
+            g.fillText(line, CARD_PAD_X, by + storyTitleLh / 2);
+            by += storyTitleLh;
+        });
+        by += 6;
+        g.font = '400 ' + storyBodySize + 'px ' + CARD_SERIF;
+        g.fillStyle = CARD_INK_SOFT;
+        storyLines.forEach(line => {
+            g.fillText(line, CARD_PAD_X, by + storyLh / 2);
+            by += storyLh;
+        });
+
+        // ── 15) 하단 안내 문구 + 푸터 ──
+        by += gapStoryDisc + bonus;
+        g.textAlign = 'center';
+        g.font = '400 21px ' + CARD_SANS;
+        g.fillStyle = CARD_INK_MUTED;
+        discLines.forEach(line => {
+            g.fillText(line, CARD_CX, by + discLh / 2);
+            by += discLh;
+        });
+        by += gapDiscFoot + bonus;
+        const footCy = by + footH / 2;
+        const footText = 'mtwey · 나만의 기운 처방전';
+        g.font = '600 22px ' + CARD_SANS;
+        const fwText = cardSpacedWidth(g, footText, 2.4);
+        g.fillStyle = CARD_GOLD_TEXT;
+        cardDrawSpaced(g, footText, CARD_CX - fwText / 2, footCy, 2.4);
+        by += footH;
+
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        if (!blob) throw new Error('PNG blob 생성 실패');
+        const dataUrl = canvas.toDataURL('image/png');
+        const koName = nameParts.ko.replace(/\s+/g, '');
+        return {
+            blob: blob,
+            dataUrl: dataUrl,
+            filename: 'MTWEY_기운처방전_' + koName + '.png',
+            width: CARD_W,
+            height: CARD_H,
+            meta: {
+                stone: stoneKey,
+                titleLines: titleLines.length,
+                oneLines: oneLines.length,
+                descLines: descLines.length,
+                storyTitleLines: storyTitleLines.length,
+                storyLines: storyLines.length,
+                discLines: discLines.length,
+                photoFrame: frame,
+                roomForPhoto: roomForPhoto,
+                slack: slack,
+                contentBottom: Math.round(by),
+                limitBottom: CARD_BOTTOM
+            }
+        };
+    }
+
+    // ── v5.3: 저장 버튼 · 토스트 · 미리보기 시트 동작 ──
+    let prescriptionCardCache = null;
+    let prescriptionCardBusy = false;
+    let cardToastTimer = null;
+    let cardPrewarmTimer = null;
+
+    function prescriptionCardCacheKey() {
+        return currentStoneKey + '|' + userData.birthdate + '|' + userData.gender;
+    }
+
+    function detectCardPlatform() {
+        const ua = navigator.userAgent || '';
+        const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const inApp = /KAKAOTALK|NAVER|Line\/|Instagram|FBAN|FBAV|FB_IAB|DaumApps|everytime/i.test(ua);
+        return { isIOS: isIOS, inApp: inApp, needsSheet: isIOS || inApp };
+    }
+
+    function triggerCardDownload(blob, filename) {
+        try {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.rel = 'noopener';
+            a.style.display = 'none';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => {
+                try { a.remove(); } catch (e) { /* already gone */ }
+                try { URL.revokeObjectURL(url); } catch (e) { /* revoked */ }
+            }, 60000);
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function hideCardToast() {
+        const toast = document.getElementById('card-toast');
+        if (toast) toast.classList.remove('show');
+        if (cardToastTimer) { clearTimeout(cardToastTimer); cardToastTimer = null; }
+    }
+
+    function showCardToast(text, withPreview) {
+        const toast = document.getElementById('card-toast');
+        if (!toast) return;
+        document.getElementById('card-toast-text').innerText = text;
+        document.getElementById('card-toast-preview').hidden = !withPreview;
+        toast.classList.add('show');
+        if (cardToastTimer) clearTimeout(cardToastTimer);
+        cardToastTimer = setTimeout(hideCardToast, withPreview ? 6000 : 3400);
+    }
+
+    function openCardPreviewModal(data, opts) {
+        const modal = document.getElementById('card-modal');
+        document.getElementById('card-preview-img').src = data.dataUrl;
+        const shareBtn = document.getElementById('btn-card-share');
+        let file = null;
+        try { file = new File([data.blob], data.filename, { type: 'image/png' }); } catch (e) { file = null; }
+        const canShare = !!(file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] }));
+        shareBtn.hidden = !canShare;
+        shareBtn.onclick = canShare ? async () => {
+            try { await navigator.share({ files: [file], title: 'MTWEY 기운 처방전' }); } catch (err) { /* user dismissed */ }
+        } : null;
+
+        const plat = detectCardPlatform();
+        const downloaded = !!(opts && opts.downloaded);
+        const titleEl = document.getElementById('card-modal-title');
+        const leadEl = document.getElementById('card-sheet-lead');
+        if (downloaded) {
+            titleEl.innerText = '처방전 이미지를 저장했어요';
+            leadEl.innerText = '아래 이미지를 길게 눌러 사진으로도 저장하실 수 있어요.';
+        } else {
+            titleEl.innerText = '처방전 이미지가 준비되었습니다';
+            leadEl.innerText = plat.isIOS
+                ? '이미지를 길게 눌러 ‘사진에 추가’로 저장하실 수 있어요.'
+                : '이미지를 길게 눌러 저장하실 수도 있어요.';
+        }
+        modal.hidden = false;
+        stopIdleTimer();
+    }
+
+    function closeCardModal() {
+        const modal = document.getElementById('card-modal');
+        if (!modal || modal.hidden) return;
+        modal.hidden = true;
+        hideCardToast();
+        if (document.getElementById('view-result').classList.contains('active')) startIdleTimer();
+    }
+
+    function openCardPreviewFromToast() {
+        if (!prescriptionCardCache) return;
+        hideCardToast();
+        if (prescriptionCardCache.key !== prescriptionCardCacheKey()) return;
+        openCardPreviewModal(prescriptionCardCache.data, { downloaded: true });
+    }
+
+    async function prewarmPrescriptionCard() {
+        const key = prescriptionCardCacheKey();
+        if (prescriptionCardBusy || (prescriptionCardCache && prescriptionCardCache.key === key)) return;
+        try {
+            const data = await renderPrescriptionCardPng(currentStoneKey, ohengResult, userData.birthdate, userData.gender);
+            if (prescriptionCardCacheKey() === key) prescriptionCardCache = { key: key, data: data };
+        } catch (e) { /* prewarm is best-effort; the button renders again on demand */ }
+    }
+
+    async function handleSaveCardClick() {
+        if (prescriptionCardBusy) return;
+        prescriptionCardBusy = true;
+        stopIdleTimer(); // 저장 중 60초 자동 초기화로 화면이 넘어가지 않게 일시정지
+        hideCardToast();
+        const btn = document.getElementById('btn-save-card');
+        const label = document.getElementById('btn-save-card-label');
+        const originalLabel = label.textContent;
+        btn.disabled = true;
+        label.textContent = '이미지 만드는 중…';
+        try {
+            const key = prescriptionCardCacheKey();
+            let data;
+            if (prescriptionCardCache && prescriptionCardCache.key === key) {
+                data = prescriptionCardCache.data;
+            } else {
+                data = await renderPrescriptionCardPng(currentStoneKey, ohengResult, userData.birthdate, userData.gender);
+                prescriptionCardCache = { key: key, data: data };
+            }
+            const needsSheet = detectCardPlatform().needsSheet;
+            let downloaded = false;
+            if (!needsSheet) downloaded = triggerCardDownload(data.blob, data.filename);
+
+            btn.disabled = false;
+            label.textContent = originalLabel;
+            prescriptionCardBusy = false;
+
+            if (downloaded) {
+                showCardToast('처방전 이미지가 저장되었습니다.', true);
+                startIdleTimer();
+            } else {
+                openCardPreviewModal(data, { downloaded: false });
+            }
+        } catch (err) {
+            btn.disabled = false;
+            label.textContent = originalLabel;
+            prescriptionCardBusy = false;
+            showCardToast('이미지를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.', false);
+            if (document.getElementById('view-result').classList.contains('active')) startIdleTimer();
+        }
+    }
+
+    (function initPrescriptionCardUI() {
+        const modal = document.getElementById('card-modal');
+        if (modal) {
+            modal.addEventListener('click', evt => { if (evt.target === evt.currentTarget) closeCardModal(); });
+        }
+        document.addEventListener('keydown', evt => { if (evt.key === 'Escape') closeCardModal(); });
+    })();
 
     // ── PWA: install chip, in-page install guide, service worker ──
     let deferredInstallPrompt = null;
