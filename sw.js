@@ -1,17 +1,26 @@
-/* MTWEY 기운 처방소 v4 — Service Worker
- * Cache: mtwey-v4-hanji-3
+/* MTWEY 기운 처방소 v5.1 — Service Worker
+ * Cache: mtwey-v4-hanji-4
  * Strategy: network-first with cache fallback.
  *  - Online: always tries the network so a new deploy reaches kiosks automatically, and refreshes the cache.
- *  - Offline (Wi-Fi drop at an event booth): falls back to the precached shell so the kiosk keeps working.
+ *  - Offline (Wi-Fi drop at an event booth): falls back to the precached shell + 8 real stone photos
+ *    so the kiosk keeps working and the result prescription always shows the real product photo.
  */
-const CACHE_NAME = 'mtwey-v4-hanji-3';
+const CACHE_NAME = 'mtwey-v4-hanji-4';
 const PRECACHE_URLS = [
     './',
     './index.html',
     './manifest.json',
     './icon-192.png',
     './icon-512.png',
-    './apple-touch-icon.png'
+    './apple-touch-icon.png',
+    './images/fluorite.jpg',
+    './images/citrine.jpg',
+    './images/rose_quartz.jpg',
+    './images/lapis.jpg',
+    './images/strawberry.jpg',
+    './images/black_tourmaline.jpg',
+    './images/amethyst.jpg',
+    './images/tiger_eye.jpg'
 ];
 
 self.addEventListener('install', (event) => {

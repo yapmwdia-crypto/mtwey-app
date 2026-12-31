@@ -958,15 +958,15 @@
         }
 
         .showcase-vitrine {
-            border-radius: 999px 999px 14px 14px;
+            border-radius: 18px;
             border: 1px solid var(--gold-line);
             background:
-                radial-gradient(circle at 50% 34%, var(--stone-glow) 0%, rgba(248, 244, 236, 0.94) 54%, rgba(235, 226, 209, 0.96) 100%);
-            padding: 32px 20px 22px;
+                radial-gradient(circle at 50% 20%, var(--stone-glow) 0%, rgba(248, 244, 236, 0.94) 48%, rgba(235, 226, 209, 0.96) 100%);
+            padding: 18px 18px 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: space-between;
+            justify-content: flex-start;
             text-align: center;
             position: relative;
             gap: 12px;
@@ -977,34 +977,117 @@
             content: '';
             position: absolute;
             inset: 7px;
-            border-radius: 999px 999px 10px 10px;
+            border-radius: 12px;
             border: 1px solid var(--gold-line-soft);
             pointer-events: none;
         }
 
         @media (max-width: 780px) {
             .showcase-vitrine {
-                border-radius: 14px;
-                padding: 24px 18px 20px;
+                padding: 16px 16px 18px;
             }
-            .showcase-vitrine::before { border-radius: 10px; }
         }
 
-        .showcase-gem {
-            width: 158px;
-            height: 158px;
+        /* ── v5.1: real product photo (framed) + stone story ── */
+        .stone-photo-frame {
+            position: relative;
+            width: 100%;
+            max-width: 330px;
+            margin: 2px auto 0;
+            padding: 9px;
+            border-radius: 26px;
+            background: linear-gradient(180deg, #FFFDF9 0%, #F5EFE2 100%);
+            border: 1px solid var(--gold-line);
+            box-shadow:
+                0 18px 36px rgba(45, 34, 20, 0.16),
+                0 2px 6px rgba(45, 34, 20, 0.08);
+        }
+
+        .stone-photo-frame::after {
+            content: '';
+            position: absolute;
+            inset: 14px;
+            border-radius: 16px;
+            border: 1px solid var(--gold-line-soft);
+            pointer-events: none;
+            mix-blend-mode: multiply;
+        }
+
+        .stone-photo {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            object-position: 50% 50%;
+            border-radius: 18px;
+            background: #F3ECD8;
+            box-shadow: 0 4px 12px rgba(45, 34, 20, 0.10);
+        }
+
+        .stone-photo-meta { display: flex; flex-direction: column; gap: 3px; align-items: center; }
+
+        .photo-caption {
+            font-family: 'Pretendard', sans-serif;
+            font-size: 11.5px;
+            line-height: 1.5;
+            color: var(--ink-muted);
+            word-break: keep-all;
+        }
+
+        .story-panel {
+            width: 100%;
+            text-align: left;
+            margin-top: 2px;
+            padding-top: 14px;
+            border-top: 1px solid var(--gold-line);
+            position: relative;
+        }
+
+        .story-kicker {
             display: flex;
             align-items: center;
             justify-content: center;
-            filter: drop-shadow(0 18px 22px rgba(45, 34, 20, 0.18));
-            animation: floatGem 4.5s ease-in-out infinite;
+            gap: 8px;
+            font-family: 'Pretendard', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            color: var(--gold-text);
+            margin-bottom: 9px;
         }
 
-        .showcase-gem svg { width: 152px; height: 152px; }
+        .story-kicker::before,
+        .story-kicker::after {
+            content: '';
+            height: 1px;
+            flex: 1;
+            max-width: 42px;
+            background: var(--gold-line);
+        }
+
+        .story-title {
+            font-family: 'Hahmlet', serif;
+            font-size: 16.5px;
+            font-weight: 700;
+            line-height: 1.45;
+            letter-spacing: -0.2px;
+            color: var(--ink);
+            margin-bottom: 7px;
+            word-break: keep-all;
+        }
+
+        .story-body {
+            font-family: 'Hahmlet', serif;
+            font-size: 13.8px;
+            line-height: 1.8;
+            color: var(--ink-soft);
+            word-break: keep-all;
+        }
 
         .showcase-label {
-            font-size: 14px;
-            font-weight: 600;
+            font-size: 15px;
+            font-weight: 700;
             color: var(--ink);
         }
 
@@ -1345,11 +1428,20 @@
                 </div>
 
                 <div class="showcase-vitrine" id="showcase-vitrine">
-                    <div class="showcase-gem" id="stone-graphic-container"></div>
-                    <div>
-                        <div class="showcase-label">골드 엣지 천연석 키링</div>
-                        <div class="ui-sans" style="font-size:12px; color:var(--ink-muted); margin-top:3px;">미니 칩 참 랜덤 구성</div>
+                    <figure class="stone-photo-frame">
+                        <img class="stone-photo" id="res-stone-photo" src="./images/amethyst.jpg" alt="처방 원석 키링 실물 사진" decoding="async">
+                    </figure>
+                    <div class="stone-photo-meta">
+                        <div class="showcase-label" id="res-photo-name"></div>
+                        <div class="photo-caption">실물 이미지 (천연석 특성상 모양·결은 개체마다 다름)</div>
                     </div>
+
+                    <section class="story-panel" aria-label="이 원석에 담긴 이야기">
+                        <div class="story-kicker">이 원석에 담긴 이야기</div>
+                        <h3 class="story-title" id="res-story-title"></h3>
+                        <p class="story-body" id="res-story"></p>
+                    </section>
+
                     <div class="receipt-box">
                         <strong>카운터 수령 안내</strong>
                         이 화면을 스태프에게 보여주시면<br>처방전 카드와 함께 원석 키링을 드립니다.
@@ -1666,6 +1758,9 @@
             badge: "풍요와 기회의 처방", oneLiner: "막힌 흐름이 열리고 좋은 일이 찾아오는 햇살",
             tags: ["#재물운", "#긍정활력", "#순환"], alt: "TIGER_EYE",
             desc: "멈춰 있던 일과 재물의 흐름에 밝은 온기를 불어넣어 드립니다. 이 햇살 같은 돌을 가까이 두면 오늘의 선택마다 자신감이 차오르고, 기다리던 좋은 기회가 자연스레 가까워질 거예요.",
+            photo: "./images/citrine.jpg",
+            storyTitle: "상인의 돌, 햇살이 머문 황금빛 석영",
+            story: "시트린(Citrine)이라는 이름은 레몬을 뜻하는 프랑스어 '시트롱(citron)'에서 왔습니다. 그만큼 햇살 같은 노란빛을 품은 돌이지요. 유럽의 상인들은 이 돌을 '상인의 돌(Merchant's Stone)'이라 부르며 금고와 지갑 곁에 두고, 들어오는 기회가 막힘없이 돌고 돌기를 기원했습니다. 그래서 시트린은 오늘도 풍요와 좋은 순환을 부르는 대표적인 원석으로 꼽힙니다.",
             svg: makeGemSvg('citrine', '#dfb134', '#fce8a4', '#9a6b0d', '#f2dfb0', '#d4af37')
         },
         TIGER_EYE: {
@@ -1673,6 +1768,9 @@
             badge: "결단과 성취의 처방", oneLiner: "망설임을 지나 가장 빛나는 한 걸음",
             tags: ["#결단력", "#실행력", "#현실감각"], alt: "CITRINE",
             desc: "중요한 순간에 마음이 흔들리지 않도록 단단한 용기를 건넵니다. 이 호랑이 눈빛의 돌을 곁에 두고 나아가면 미뤄 두었던 결정이 술술 풀리고, 바라던 결과에 한 뼘 더 가까워질 거예요.",
+            photo: "./images/tiger_eye.jpg",
+            storyTitle: "호랑이의 눈, 결단의 부적",
+            story: "호안석을 빛에 비추면 호랑이 눈동자처럼 황금빛 띠가 흐르듯 번쩍입니다. 그래서 '호랑이의 눈(Tiger Eye)'이라는 이름이 붙었습니다. 고대 로마의 병사들은 이 돌을 부적으로 지니고 전투에서 용기와 집중력을 잃지 않기를 빌었다고 전해집니다. 흔들리는 상황 속에서도 목표를 또렷이 꿰뚫어 보게 해 주는 결단의 돌로, 중요한 선택을 앞둔 이들에게 오래도록 사랑받아 왔습니다.",
             svg: makeGemSvg('tiger', '#8f5414', '#dfa350', '#4d2907', '#e5b839', '#704210')
         },
         AMETHYST: {
@@ -1680,6 +1778,9 @@
             badge: "평안과 회복의 처방", oneLiner: "지친 하루의 끝, 마음을 감싸는 보랏빛 쉼",
             tags: ["#내면평온", "#휴식", "#안정"], alt: "BLACK_TOURMALINE",
             desc: "과열된 생각과 긴장을 차분히 가라앉혀 주는 보랏빛 휴식입니다. 잠들기 전 이 돌을 한번 바라보며 하루를 내려놓으면, 깊은 잠과 함께 내일을 향한 밝은 기운이 다시 차오를 거예요.",
+            photo: "./images/amethyst.jpg",
+            storyTitle: "취하지 않는 돌, 보랏빛 수호석",
+            story: "고대 그리스에서는 자수정을 '아메티스토스(amethystos)', 곧 '취하지 않는 돌'이라 불렀습니다. 술잔을 곁에 두어도 흔들리지 않는다는 전설처럼, 왕실과 현자들은 과한 생각과 감정이 치솟는 순간에 이 보랏빛 돌을 몸에 지니고 마음을 가라앉히곤 했습니다. 오늘날에도 자수정은 분주한 하루 끝에 고요한 숨을 되찾아 주는 '평안의 돌'로 사랑받습니다.",
             svg: makeGemSvg('amethyst', '#73358a', '#c999e0', '#3a164a', '#d2b4e5', '#5d2e72')
         },
         LAPIS: {
@@ -1687,6 +1788,9 @@
             badge: "지혜와 통찰의 처방", oneLiner: "흐린 시야를 맑게 열어 주는 깊은 하늘빛",
             tags: ["#통찰력", "#지혜", "#표현"], alt: "FLUORITE",
             desc: "복잡하게 얽힌 일 속에서도 꼭 필요한 답을 알아보는 지혜를 건넵니다. 중요한 대화나 선택 앞에서 이 푸른 돌을 떠올리면 마음이 또렷해지고, 나에게 가장 좋은 길이 보일 거예요.",
+            photo: "./images/lapis.jpg",
+            storyTitle: "밤하늘의 보석, 지혜의 푸른 돌",
+            story: "고대 이집트의 파라오와 예술가들은 라피스라줄리를 황금만큼이나 귀하게 여겼습니다. 짙푸른 바탕에 별빛처럼 반짝이는 황철석(금빛 입자)이 박혀 있어 '밤하늘의 보석'이라 불렸지요. 이집트 벽화와 파라오의 장신구에도 즐겨 쓰였으며, 통찰과 지혜, 그리고 진실을 그대로 표현하는 용기의 상징으로 전해집니다.",
             svg: makeGemSvg('lapis', '#1a3f85', '#5c8ce0', '#0c204a', '#dfc071', '#4a76c7')
         },
         ROSE_QUARTZ: {
@@ -1694,6 +1798,9 @@
             badge: "온기와 치유의 처방", oneLiner: "누구보다 나를 먼저 안아 주는 다정한 분홍빛",
             tags: ["#자기애", "#위로", "#감정회복"], alt: "STRAWBERRY",
             desc: "바쁜 하루 속에서 잊고 지내던 나에게 부드러운 온기를 채워 줍니다. 이 분홍빛을 가까이 두면 마음의 여유가 되살아나고, 주변에도 따뜻한 기운이 둥글게 퍼져 나갈 거예요.",
+            photo: "./images/rose_quartz.jpg",
+            storyTitle: "분홍빛 온기, 사랑과 화해의 전설",
+            story: "로즈쿼츠는 고대부터 사랑과 화해의 전설로 사랑받아 온 분홍빛 석영입니다. 그리스 신화에서는 사랑의 여신의 빛깔을 품은 돌로, 고대 이집트에서는 젊음과 아름다움을 지켜 주는 돌로 여겨졌습니다. 거친 감정을 부드럽게 감싸 안고, 무엇보다 먼저 나 자신을 아끼게 해 주는 다정한 온기의 돌입니다.",
             svg: makeGemSvg('rose', '#de809e', '#fbd6e2', '#a84d69', '#f7c5d3', '#e8a2b8')
         },
         STRAWBERRY: {
@@ -1701,6 +1808,9 @@
             badge: "설렘과 인연의 처방", oneLiner: "기분 좋은 인연과 반가운 소식이 머무는 자리",
             tags: ["#인연운", "#설렘", "#매력"], alt: "ROSE_QUARTZ",
             desc: "닫혀 있던 만남과 제안에 기분 좋은 온도를 불어넣어 드립니다. 이 반짝이는 붉은 돌을 달고 다니면 매일의 작은 순간에서 설렘과 호감, 뜻밖의 좋은 소식을 만나게 될 거예요.",
+            photo: "./images/strawberry.jpg",
+            storyTitle: "딸기 씨처럼 박힌 붉은 입자, 희귀한 석영",
+            story: "스트로베리 쿼츠는 맑은 수정 속에 붉은 산화철 입자가 딸기 씨처럼 콕콕 박혀 있는 희귀한 석영입니다. 마치 잘 익은 딸기를 한입 베어 문 듯한 빛깔 덕에 이 이름이 붙었습니다. 자연에서 이렇게 붉은 입자가 고르게 피어난 돌은 드물어, 기분 좋은 설렘과 좋은 인연, 밝은 에너지를 부르는 행운의 상징으로 여겨집니다.",
             svg: makeGemSvg('straw', '#b33c55', '#ee889e', '#6f1d2e', '#e595ae', '#f2dfb0')
         },
         FLUORITE: {
@@ -1708,6 +1818,9 @@
             badge: "정돈과 성장의 처방", oneLiner: "흩어진 마음이 제자리를 찾아가는 싱그러운 초록",
             tags: ["#생각정돈", "#집중력", "#균형"], alt: "LAPIS",
             desc: "어지럽게 흩어진 생각을 정리하고 지금 할 일에 마음을 모아 줍니다. 이 초록빛을 곁에 두면 막막했던 계획이 차곡차곡 풀리고, 한 걸음씩 앞으로 나아가는 기운이 생겨날 거예요.",
+            photo: "./images/fluorite.jpg",
+            storyTitle: "흐르는 결정, 집중과 정리의 돌",
+            story: "플루오라이트는 라틴어 '플루에레(fluere), 흐르다'에서 이름이 붙은 형석입니다. 결정 속을 맑은 빛이 흐르는 듯한 초록빛이 특징이지요. 오래전부터 '집중과 정리의 돌'로 알려져, 엉킨 생각을 맑게 흘려보내고 학업과 시험, 계획을 차분히 정돈하는 돌로 사랑받아 왔습니다.",
             svg: makeGemSvg('fluorite', '#2e7356', '#79cfa9', '#194533', '#8fd6b6', '#c7e3b1')
         },
         BLACK_TOURMALINE: {
@@ -1715,6 +1828,9 @@
             badge: "보호와 안정의 처방", oneLiner: "내 중심을 든든하게 지켜 주는 단단한 수호석",
             tags: ["#경계보호", "#피로차단", "#방패"], alt: "AMETHYST",
             desc: "지치게 하는 소음과 걱정으로부터 내 마음의 공간을 지켜 줍니다. 이 단단한 검은 돌이 곁에 있으면 불필요한 일에 흔들리지 않고, 내게 꼭 필요한 좋은 기운만 담아 둘 수 있을 거예요.",
+            photo: "./images/black_tourmaline.jpg",
+            storyTitle: "재를 끌어당기는 돌, 단단한 수호석",
+            story: "블랙 투르말린은 전기석(電氣石)이라는 이름처럼 열을 가하면 먼지를 끌어당기는 신기한 성질이 있습니다. 네덜란드 상인들이 '재를 끌어당기는 돌(Aschentrekker)'이라 부른 데서 오늘의 이름이 굳어졌습니다. 예로부터 외부의 나쁜 기운을 막아 주고 내 자리의 중심을 단단히 지켜 주는 수호석으로 여겨져 왔습니다.",
             svg: makeGemSvg('black', '#2b2927', '#6a655e', '#100e0c', '#b0a594', '#4a4642')
         }
     };
@@ -2090,7 +2206,12 @@
             });
         }
 
-        document.getElementById('stone-graphic-container').innerHTML = s.svg;
+        const stonePhoto = document.getElementById('res-stone-photo');
+        stonePhoto.src = s.photo;
+        stonePhoto.alt = `${s.name} 골드 엣지 천연석 키링 실물 사진`;
+        document.getElementById('res-photo-name').innerText = s.name;
+        document.getElementById('res-story-title').innerText = s.storyTitle;
+        document.getElementById('res-story').innerText = s.story;
         const altName = stoneDatabase[s.alt].name.split(' ')[0];
         document.getElementById('btn-alt-stone').innerText = `품절 시 대체 기운 (${altName})`;
 
