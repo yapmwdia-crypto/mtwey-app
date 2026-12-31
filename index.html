@@ -837,11 +837,14 @@
             filter: drop-shadow(0 1px 1px rgba(120, 24, 18, 0.18));
         }
 
-        .cert-seal svg {
+        .cert-seal img {
             display: block;
             width: 100%;
             height: 100%;
-            overflow: visible;
+            object-fit: contain;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-user-drag: none;
         }
 
         @media (max-width: 780px) {
@@ -1554,27 +1557,7 @@
                             <div class="cert-oheng" id="result-oheng-line"></div>
                         </div>
                         <div class="cert-seal" aria-hidden="true">
-                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                                <defs>
-                                    <filter id="seal-ink" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
-                                        <feTurbulence type="fractalNoise" baseFrequency="0.085" numOctaves="2" seed="4" result="warp"/>
-                                        <feDisplacementMap in="SourceGraphic" in2="warp" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="worn"/>
-                                        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11" result="grain"/>
-                                        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.4 -1.9" result="specks"/>
-                                        <feComposite in="worn" in2="specks" operator="out"/>
-                                    </filter>
-                                </defs>
-                                <g filter="url(#seal-ink)" fill="#B82920" stroke="#B82920">
-                                    <rect x="5" y="5" width="90" height="90" rx="10" fill="none" stroke-width="7.5"/>
-                                    <rect x="14" y="14" width="72" height="72" rx="4" fill="none" stroke-width="1.5" opacity="0.9"/>
-                                    <g stroke="none" font-family="'Hahmlet','Pretendard','Apple SD Gothic Neo',serif" font-weight="800" font-size="30" text-anchor="middle">
-                                        <text x="31" y="46">기</text>
-                                        <text x="69" y="46">운</text>
-                                        <text x="31" y="80">처</text>
-                                        <text x="69" y="80">방</text>
-                                    </g>
-                                </g>
-                            </svg>
+                            <img id="res-seal-img" src="./images/seal_giun.png" alt="기운 처방 직인" decoding="async" draggable="false">
                         </div>
                     </div>
                     <div class="cert-head">
@@ -2647,8 +2630,30 @@
         g.restore();
     }
 
-    // 붉은 직인(기운/처방) — 손으로 찍은 듯한 벡터 도장. offscreen 캔버스에 그려 회전 배치한다.
-    function buildCardSealCanvas(size) {
+    // 붉은 직인(기운/처방) — E-2안 붓맛 캘리체 실물 도장 이미지(seal_giun.png)를 불러온다.
+    // 결과 화면에 이미 떠 있는 #res-seal-img(같은 출처 PNG 또는 standalone data URI)를 그대로 쓴다.
+    function loadCardSealImage() {
+        return new Promise(resolve => {
+            let settled = false;
+            const done = im => { if (!settled) { settled = true; resolve(im); } };
+            const el = document.getElementById('res-seal-img');
+            if (!el) { done(null); return; }
+            const src = el.currentSrc || el.src;
+            if (!src) { done(null); return; }
+            if (el.complete && el.naturalWidth > 0) { done(el); return; }
+            const im = new Image();
+            im.onload = () => {
+                const finish = () => done(im);
+                if (im.decode) im.decode().then(finish).catch(finish);
+                else finish();
+            };
+            im.onerror = () => done(null);
+            im.src = src;
+        });
+    }
+
+    // 대체용: 손으로 찍은 듯한 벡터 도장(이미지를 못 불러왔을 때만 사용).
+    function buildCardSealVectorCanvas(size) {
         const c = document.createElement('canvas');
         c.width = size;
         c.height = size;
@@ -2761,7 +2766,7 @@
         const dd = birth.slice(6, 8);
         const genderText = gender || userData.gender || '여성';
         const avail = CARD_W - CARD_PAD_X * 2;
-        const photo = await loadPrescriptionCardPhoto(stone);
+        const [photo, sealImg] = await Promise.all([loadPrescriptionCardPhoto(stone), loadCardSealImage()]);
 
         const canvas = document.createElement('canvas');
         canvas.width = CARD_W;
@@ -2863,19 +2868,27 @@
         if (oheng) g.fillText('부족해 채우면 좋은 기운: ' + oheng.weakEl + '(' + getHanja(oheng.weakEl) + ')', infoX, y + 18);
         y += 38;
 
-        // 직인
-        const sealSize = 140;
+        // 직인 (E-2안 붓맛 캘리체 — 투명 PNG를 손도장처럼 살짝 기울여 배치, 미로드 시 벡터 대체)
+        const sealSize = 144;
         const sealCx = 916;
         const sealCy = 176;
-        const seal = buildCardSealCanvas(sealSize);
         g.save();
         g.translate(sealCx, sealCy);
         g.rotate(-7 * Math.PI / 180);
-        g.globalAlpha = 0.94;
-        g.shadowColor = 'rgba(120,24,18,0.18)';
-        g.shadowBlur = 4;
-        g.shadowOffsetY = 2;
-        g.drawImage(seal, -sealSize / 2, -sealSize / 2);
+        if (sealImg) {
+            g.globalAlpha = 0.97;
+            g.shadowColor = 'rgba(120,24,18,0.12)';
+            g.shadowBlur = 2;
+            g.shadowOffsetY = 1;
+            g.drawImage(sealImg, -sealSize / 2, -sealSize / 2, sealSize, sealSize);
+        } else {
+            const seal = buildCardSealVectorCanvas(sealSize);
+            g.globalAlpha = 0.94;
+            g.shadowColor = 'rgba(120,24,18,0.18)';
+            g.shadowBlur = 4;
+            g.shadowOffsetY = 2;
+            g.drawImage(seal, -sealSize / 2, -sealSize / 2);
+        }
         g.restore();
 
         // ── 5) 처방 배지 ──
