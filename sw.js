@@ -1,10 +1,10 @@
 /* MTWEY 기운 처방소 v4 — Service Worker
- * Cache: mtwey-v4-hanji-2
+ * Cache: mtwey-v4-hanji-3
  * Strategy: network-first with cache fallback.
  *  - Online: always tries the network so a new deploy reaches kiosks automatically, and refreshes the cache.
  *  - Offline (Wi-Fi drop at an event booth): falls back to the precached shell so the kiosk keeps working.
  */
-const CACHE_NAME = 'mtwey-v4-hanji-2';
+const CACHE_NAME = 'mtwey-v4-hanji-3';
 const PRECACHE_URLS = [
     './',
     './index.html',
