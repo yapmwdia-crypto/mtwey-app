@@ -1,12 +1,12 @@
-/* MTWEY 기운 처방소 v5.5 — Service Worker
- * Cache: mtwey-v4-hanji-8
+/* MTWEY 기운 처방소 v5.6 — Service Worker
+ * Cache: mtwey-v4-hanji-9
  * Strategy: network-first with cache fallback.
  *  - Online: always tries the network so a new deploy reaches kiosks automatically, and refreshes the cache.
  *  - Offline (Wi-Fi drop at an event booth): falls back to the precached shell + 8 real stone photos
  *    so the kiosk keeps working and the result prescription always shows the real product photo.
  *  - v5.5: A안 landing hero photo (hero_flatlay.jpg) is precached alongside the 8 stone photos + E-2 seal.
  */
-const CACHE_NAME = 'mtwey-v4-hanji-8';
+const CACHE_NAME = 'mtwey-v4-hanji-9';
 const PRECACHE_URLS = [
     './',
     './index.html',
