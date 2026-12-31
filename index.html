@@ -580,6 +580,60 @@
         .field-hint.error { color: var(--danger); font-weight: 500; }
         .field-hint.ok { color: var(--gold-text); font-weight: 600; }
 
+        /* ── v5.7: 이름(선택 입력) 한 줄 행 ── */
+        .name-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .name-label {
+            font-family: 'Pretendard', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink);
+            letter-spacing: -0.1px;
+            white-space: nowrap;
+            flex: 0 0 auto;
+        }
+
+        .name-label span {
+            font-size: 11.5px;
+            font-weight: 500;
+            color: var(--ink-muted);
+        }
+
+        .name-input {
+            flex: 1;
+            min-width: 0;
+            width: 100%;
+            background: #FFFFFF;
+            border: 1px solid rgba(31, 27, 23, 0.16);
+            border-radius: 8px;
+            padding: 10px 14px;
+            min-height: 46px;
+            font-family: 'Pretendard', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--ink);
+            letter-spacing: -0.1px;
+            outline: none;
+            box-shadow: 0 2px 5px rgba(45, 34, 20, 0.04);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .name-input::placeholder {
+            color: #B9AE9D;
+            font-weight: 400;
+            letter-spacing: -0.1px;
+        }
+
+        .name-input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(158, 123, 46, 0.14);
+        }
+
         .btn-cta {
             width: 100%;
             min-height: 54px;
@@ -649,7 +703,7 @@
                 flex: 1;
             }
             .hero-showcase {
-                width: min(100%, 316px);
+                width: min(100%, 292px);
                 margin: auto auto 0;
             }
             .hero-frame { padding: 7px; }
@@ -664,7 +718,7 @@
                 margin-top: 16px;
             }
             .intro-headline h1 {
-                font-size: 25px;
+                font-size: 24px;
                 line-height: 1.3;
                 letter-spacing: -0.6px;
             }
@@ -675,8 +729,17 @@
                 padding: 0 2px;
             }
             .form-block {
-                margin-top: 16px;
-                gap: 12px;
+                margin-top: 14px;
+                gap: 10px;
+            }
+            .name-row { gap: 8px; }
+            .name-label { font-size: 12px; }
+            .name-label span { font-size: 10.5px; }
+            .name-input {
+                min-height: 42px;
+                padding: 7px 12px;
+                font-size: 15px;
+                border-radius: 7px;
             }
             .form-label {
                 font-size: 12px;
@@ -720,6 +783,18 @@
             .editorial-sheet.is-intro {
                 min-height: calc(100dvh - 16px);
             }
+        }
+
+        /* v5.7: 짧은 모바일 화면(예: 390×759 Pickle 뷰포트)에서도 이름 입력 포함 무스크롤 유지 */
+        @media (max-width: 780px) and (max-height: 800px) {
+            .hero-showcase { width: min(100%, 246px); }
+            .intro-desk { margin-top: 10px; }
+            .intro-headline h1 { font-size: 22px; line-height: 1.28; }
+            .intro-headline p { margin-top: 4px; }
+            .form-block { margin-top: 10px; gap: 8px; }
+            .name-input { min-height: 40px; }
+            .btn-cta { margin-top: 8px; }
+            .intro-footer { margin-top: 8px; }
         }
 
         /* ── BUTTONS ── */
@@ -1238,6 +1313,20 @@
             word-break: keep-all;
         }
 
+        /* ── v5.7: 성명학(발음오행) 처방전 제목·풀이 블록 ── */
+        .cert-name-title {
+            font-family: 'Hahmlet', 'Noto Serif CJK KR', 'Pretendard', serif;
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.4;
+            color: var(--ink);
+            letter-spacing: -0.2px;
+            margin-bottom: 2px;
+            word-break: keep-all;
+        }
+
+        .cert-name-title[hidden] { display: none; }
+
         .cert-pillars .pillar {
             display: inline-block;
             white-space: nowrap;
@@ -1393,6 +1482,41 @@
             height: 100%;
             border-radius: 999px;
         }
+
+        .name-panel {
+            padding: 11px 13px 12px;
+            border: 1px solid var(--gold-line-soft);
+            border-radius: 10px;
+            background: var(--paper-soft);
+        }
+
+        .name-panel[hidden] { display: none; }
+
+        .name-head {
+            font-family: 'Pretendard', sans-serif;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+            font-size: 12px;
+        }
+
+        .name-head strong { color: var(--ink-soft); font-weight: 600; }
+        .name-head span { color: var(--gold-text); font-weight: 700; letter-spacing: 0.1px; }
+
+        .name-reading {
+            font-family: 'Pretendard', sans-serif;
+            font-size: 12.5px;
+            line-height: 1.62;
+            color: var(--ink-soft);
+            word-break: keep-all;
+            text-wrap: pretty;
+        }
+
+        .cert-basis { display: block; }
+        .cert-basis[hidden] { display: none; }
 
         .cert-note {
             font-family: 'Pretendard', sans-serif;
@@ -1896,6 +2020,11 @@
                     </div>
 
                     <div class="form-block">
+                        <div class="name-row">
+                            <label class="name-label" for="name-input">이름 <span>(선택 입력)</span></label>
+                            <input type="text" class="name-input" id="name-input" placeholder="예: 홍길동 (선택)" maxlength="16" autocomplete="name" enterkeyhint="done">
+                        </div>
+
                         <div>
                             <div class="form-label"><span>성별</span></div>
                             <div class="gender-grid">
@@ -1988,6 +2117,7 @@
                 <div class="certificate">
                     <div class="cert-top">
                         <div class="cert-id">
+                            <div class="cert-name-title" id="res-card-title" hidden></div>
                             <div class="cert-user" id="result-user-summary"></div>
                             <div class="cert-oheng" id="result-oheng-line"></div>
                         </div>
@@ -2013,7 +2143,16 @@
                         <div class="oheng-bars" id="oheng-bars"></div>
                     </div>
 
+                    <div class="name-panel" id="name-panel" hidden>
+                        <div class="name-head">
+                            <strong>성명학(발음오행)</strong>
+                            <span id="name-oheng-seq"></span>
+                        </div>
+                        <p class="name-reading" id="name-reading"></p>
+                    </div>
+
                     <div class="cert-note">
+                        <span class="cert-basis" id="name-basis-note" hidden>※ 성명학 풀이는 한글 발음오행(초성) 기준입니다.<br></span>
                         천연석 특성상 크기·결·미니 칩 컬러는 개체마다 다르며, 기분 전환·응원용 콘텐츠로 의학적 효능을 보장하지 않습니다.
                     </div>
                 </div>
@@ -2109,6 +2248,12 @@
         금: '#4F6FA6',
         수: '#6B4FA0'
     };
+    // ── v5.7: 한글 발음오행(성명학) — 19초성 → 오행 매핑 ──
+    // ㄱㄲㅋ=목, ㄴㄷㄸㄹㅌ=화, ㅇㅎ=토, ㅅㅆㅈㅉㅊ=금, ㅁㅂㅃㅍ=수
+    const CHO_OHAENG = ['목', '목', '화', '화', '화', '화', '수', '수', '수', '금', '금', '토', '금', '금', '금', '목', '화', '수', '토'];
+    const SANGSAENG_NEXT = { 목: '화', 화: '토', 토: '금', 금: '수', 수: '목' };
+    const EL_I_GA = { 목: '목이', 화: '화가', 토: '토가', 금: '금이', 수: '수가' };
+    const EL_EUL_REUL = { 목: '목을', 화: '화를', 토: '토를', 금: '금을', 수: '수를' };
     const STEMS_EL = ['목', '목', '화', '화', '토', '토', '금', '금', '수', '수'];
     const BRANCHES_EL = ['수', '토', '목', '목', '토', '화', '화', '토', '금', '금', '토', '수'];
     const STEMS_HAN = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
@@ -2274,8 +2419,9 @@
         2050: '051307040043051832042303051602051954070601071552071900081100071433070741',
     };
 
-    let userData = { gender: '여성', birthdate: '' };
+    let userData = { gender: '여성', birthdate: '', name: '' };
     let ohengResult = null;
+    let nameOheng = null;
     let currentStep = 0;
     let answers = [];
     let currentStoneKey = 'ROSE_QUARTZ';
@@ -2454,6 +2600,75 @@
 
     function getHanja(el) {
         return { 목: '木', 화: '火', 토: '土', 금: '金', 수: '水' }[el] || '';
+    }
+
+    // 이름 입력값을 화면·PNG·풀이에 쓸 수 있게 정리(공백 정리 + 최대 16자, 코드포인트 안전).
+    function cleanName(raw) {
+        return Array.from(String(raw || '').replace(/[\u0000-\u001F\u007F]/g, '').replace(/\s+/g, ' ').trim()).slice(0, 16).join('');
+    }
+
+    // 한글 음절(0xAC00~0xD7A3)의 초성만 뽑아 오행 배열로 변환. 공백·영문·숫자·특수문자는 건너뛴다.
+    // 예) 유재민 → ㅇ·ㅈ·ㅁ → 토·금·수
+    function calcNameOheng(rawName) {
+        const name = cleanName(rawName);
+        if (!name) return null;
+        const chars = [];
+        for (const ch of name) {
+            const code = ch.codePointAt(0);
+            if (code >= 0xAC00 && code <= 0xD7A3) {
+                const choIdx = Math.floor((code - 0xAC00) / 588);
+                chars.push({ ch: ch, choIdx: choIdx, el: CHO_OHAENG[choIdx] });
+            }
+        }
+        if (!chars.length) return null;
+        const elements = chars.map(c => c.el);
+        return { name: name, chars: chars, elements: elements, seq: elements.join('·') };
+    }
+
+    // 이름 보조 규칙(±1): 사주 부족 오행(weakEl) 원석에만 최대 +1.
+    //  · direct   — 이름 발음오행에 부족 오행이 포함 → +1
+    //  · sangsaeng — 이름의 주 기운이 부족 오행을 상생(生)으로 도움 → +1
+    //  · strong   — 부족 오행은 없고, 이름에 한 오행이 2자 이상으로 두터움 → +0 (원석이 완충·조화)
+    //  · balance  — 부족 오행은 없고, 이름 오행이 고루 어우러짐 → +0 (원석이 균형을 채움)
+    function nameOhengHelp(nameInfo, oheng) {
+        if (!nameInfo || !oheng || !nameInfo.elements.length) return null;
+        const weak = oheng.weakEl;
+        const els = nameInfo.elements;
+        if (els.includes(weak)) return { kind: 'direct', weak: weak, dominant: els[0], dominantCount: els.filter(e => e === els[0]).length, bonus: 1 };
+        const counts = {};
+        ELEMENTS.forEach(e => counts[e] = 0);
+        els.forEach(e => counts[e]++);
+        let dominant = els[0], dominantCount = 0;
+        els.forEach(e => { if (counts[e] > dominantCount) { dominant = e; dominantCount = counts[e]; } });
+        if (SANGSAENG_NEXT[dominant] === weak) return { kind: 'sangsaeng', weak: weak, dominant: dominant, dominantCount: dominantCount, bonus: 1 };
+        if (dominantCount >= 2) return { kind: 'strong', weak: weak, dominant: dominant, dominantCount: dominantCount, bonus: 0 };
+        return { kind: 'balance', weak: weak, dominant: dominant, dominantCount: dominantCount, bonus: 0 };
+    }
+
+    // 성명학(발음오행) 한 줄 풀이 — 사주 부족 오행 + 이름 발음오행 + 처방 원석을 연결한 1~2문장.
+    function buildNameReading(nameInfo, oheng, stone) {
+        if (!nameInfo || !nameInfo.elements.length || !stone) return { seq: '', text: '', kind: null };
+        const nm = nameInfo.name;
+        const seq = nameInfo.seq;
+        const stoneKo = stoneNameParts(stone.name).ko;
+        const stoneEl = stone.element;
+        const weak = oheng ? oheng.weakEl : null;
+        const help = nameOhengHelp(nameInfo, oheng);
+        if (!weak || !help) {
+            return { seq: seq, kind: 'free', text: `${nm} 님의 발음오행은 ${seq}. 처방 원석 ${stoneKo}의 ${stoneEl} 기운이 이름과 어우러져 오늘의 균형을 돕습니다.` };
+        }
+        const wlabel = `${weak}(${getHanja(weak)})`;
+        let text;
+        if (help.kind === 'direct') {
+            text = `${nm} 님의 발음오행은 ${seq}, 사주에 부족한 ${wlabel} 기운을 이름이 직접 보태 주고 있습니다. 처방 원석 ${stoneKo}의 ${stoneEl} 기운과 만나 오늘의 균형이 한층 단단해집니다.`;
+        } else if (help.kind === 'sangsaeng') {
+            text = `${nm} 님의 발음오행은 ${seq}. 이름의 주 기운인 ${EL_I_GA[help.dominant]} 사주에 부족한 ${EL_EUL_REUL[weak]} 북돋아 주는 상생의 결이라, 처방 원석 ${stoneKo}의 ${stoneEl} 기운이 그 흐름을 곧게 이어 줍니다.`;
+        } else if (help.kind === 'strong') {
+            text = `${nm} 님의 발음오행은 ${seq}, ${help.dominant} 기운이 두터운 이름입니다. 사주에 부족한 ${EL_EUL_REUL[weak]} 채워 줄 ${stoneKo} 원석이 과한 ${help.dominant} 기운을 부드럽게 완충하고 조화를 돕습니다.`;
+        } else {
+            text = `${nm} 님의 발음오행은 ${seq}, 여러 기운이 고루 어우러진 이름입니다. 사주에 부족한 ${wlabel} 기운은 처방 원석 ${stoneKo}의 ${stoneEl} 기운이 고스란히 채워 균형을 맞춰 줍니다.`;
+        }
+        return { seq: seq, text: text, kind: help.kind };
     }
 
     // 원석 이름 "한글 (English Name)"을 한글과 괄호 영문으로 분리한다.
@@ -2697,6 +2912,10 @@
         const check = isValidCalendarDate(val);
         if (!check.ok) return;
         userData.birthdate = val;
+        const nameInput = document.getElementById('name-input');
+        userData.name = cleanName(nameInput ? nameInput.value : '');
+        if (nameInput) nameInput.value = userData.name;
+        nameOheng = calcNameOheng(userData.name);
         ohengResult = calcOheng(check.y, check.m, check.d);
         answers = [];
         currentStep = 1;
@@ -2807,6 +3026,13 @@
             STONE_KEYS.forEach(k => {
                 if (stoneDatabase[k].element === ohengResult.weakEl) scores[k] += 3;
             });
+            // v5.7: 이름 발음오행 보조 가중치 — 부족 오행 원석에 최대 +1 (이름이 부족 오행을 보태거나 상생으로 도울 때)
+            const nh = nameOhengHelp(nameOheng, ohengResult);
+            if (nh && nh.bonus) {
+                STONE_KEYS.forEach(k => {
+                    if (stoneDatabase[k].element === ohengResult.weakEl) scores[k] += nh.bonus;
+                });
+            }
         }
         return scores;
     }
@@ -2875,6 +3101,33 @@
             ? `부족해 채우면 좋은 기운: ${ohengResult.weakEl}(${getHanja(ohengResult.weakEl)})`
             : '';
         document.getElementById('res-badge').innerText = `${s.badge} · ${s.element}(${getHanja(s.element)})`;
+
+        // v5.7: 이름 입력 시 상단 제목 + 성명학(발음오행) 풀이 (textContent만 사용 — XSS 안전)
+        const cardTitleEl = document.getElementById('res-card-title');
+        const hasName = !!userData.name;
+        if (cardTitleEl) {
+            cardTitleEl.hidden = !hasName;
+            cardTitleEl.textContent = hasName ? `${userData.name} 님의 기운 처방전` : '';
+        }
+        const namePanelEl = document.getElementById('name-panel');
+        const nameSeqEl = document.getElementById('name-oheng-seq');
+        const nameReadingEl = document.getElementById('name-reading');
+        const basisNoteEl = document.getElementById('name-basis-note');
+        const nameInfoForResult = hasName ? calcNameOheng(userData.name) : null;
+        const nameReading = buildNameReading(nameInfoForResult, ohengResult, s);
+        if (namePanelEl) {
+            if (nameReading.text) {
+                namePanelEl.hidden = false;
+                nameSeqEl.textContent = `${nameInfoForResult.name} · ${nameReading.seq}`;
+                nameReadingEl.textContent = nameReading.text;
+                if (basisNoteEl) basisNoteEl.hidden = false;
+            } else {
+                namePanelEl.hidden = true;
+                nameSeqEl.textContent = '';
+                nameReadingEl.textContent = '';
+                if (basisNoteEl) basisNoteEl.hidden = true;
+            }
+        }
         document.getElementById('res-stone-name').innerHTML = stoneNameHtml(s.name);
         fitStoneName(document.getElementById('res-stone-name'));
         document.getElementById('res-one-liner').innerText = s.oneLiner;
@@ -2955,8 +3208,12 @@
         stopIdleTimer();
         hideCardToast();
         clearTimeout(cardPrewarmTimer);
-        userData = { gender: '여성', birthdate: '' };
+        // v5.7: 이름 입력창도 함께 비운다 (생년월일과 같은 관례)
+        const nameInputEl = document.getElementById('name-input');
+        if (nameInputEl) nameInputEl.value = '';
+        userData = { gender: '여성', birthdate: '', name: '' };
         ohengResult = null;
+        nameOheng = null;
         currentStep = 0;
         answers = [];
         document.documentElement.style.setProperty('--stone-glow', 'rgba(184,147,66,0.16)');
@@ -3237,6 +3494,14 @@
         const dd = birth.slice(6, 8);
         const genderText = gender || userData.gender || '여성';
         const avail = CARD_W - CARD_PAD_X * 2;
+        // v5.7: 이름(선택) + 성명학(발음오행) 풀이 — 이름이 비면 기존 레이아웃 그대로
+        const cardName = cleanName(userData.name || '');
+        const cardNameOheng = cardName ? calcNameOheng(cardName) : null;
+        const cardNameReading = buildNameReading(cardNameOheng, oheng, stone);
+        const showCardNameTitle = !!cardName;
+        const showCardNamePanel = !!(cardNameOheng && cardNameReading.text);
+        const cardNameTitleText = showCardNameTitle ? (cardName + ' 님의 기운 처방전') : '';
+        const NAME_TITLE_EXTRA = showCardNameTitle ? 46 : 0;
         const [photo, sealImg] = await Promise.all([loadPrescriptionCardPhoto(stone), loadCardSealImage()]);
 
         const canvas = document.createElement('canvas');
@@ -3314,10 +3579,22 @@
         g.fillText(brandKo, bx, brandCy + 1);
         cardFadeRule(g, 150, CARD_W - 150, 118);
 
-        // ── 4) 상단: 생년월일·성별 / 만세력 사주 / 보완 기운 + 붉은 직인 ──
+        // ── 4) 상단: [이름 제목] · 생년월일·성별 / 만세력 사주 / 보완 기운 + 붉은 직인 ──
         const infoX = CARD_PAD_X;
         let y = 128;
         g.textAlign = 'left';
+        if (showCardNameTitle) {
+            let ntSize = 32;
+            const maxTitleW = 742; // 붉은 직인(왼쪽 가장자리 844)과 겹치지 않는 폭
+            g.font = '700 ' + ntSize + 'px ' + CARD_SERIF;
+            while (ntSize > 22 && g.measureText(cardNameTitleText).width > maxTitleW) {
+                ntSize -= 2;
+                g.font = '700 ' + ntSize + 'px ' + CARD_SERIF;
+            }
+            g.fillStyle = CARD_INK;
+            g.fillText(cardNameTitleText, infoX, y + 24);
+            y += NAME_TITLE_EXTRA;
+        }
         g.font = '500 28px ' + CARD_SANS;
         g.fillStyle = CARD_INK_MUTED;
         g.fillText(yy + '.' + mm + '.' + dd + ' · ' + genderText, infoX, y + 18);
@@ -3363,7 +3640,7 @@
         g.restore();
 
         // ── 5) 처방 배지 ──
-        y = 254;
+        y = 254 + NAME_TITLE_EXTRA;
         g.textAlign = 'center';
         g.font = '600 30px ' + CARD_SANS;
         g.fillStyle = CARD_GOLD_TEXT;
@@ -3456,6 +3733,30 @@
         const ohengLabelH = 30;
         const ohengH = ohengHeadH + ohengGap1 + barH + barGap + ohengLabelH;
 
+        // v5.7: 성명학(발음오행) 컴팩트 박스 — 만세력 오행 아래, 스토리 위
+        const namePadX = 22;
+        const namePadY = 11;
+        const nameHeadH = 28;
+        const nameHeadGap = 3;
+        const gapOhengName = 12;
+        let nameTextSize = 22;
+        let nameTextLh = 32;
+        let nameLines = [];
+        let nameBoxH = 0;
+        if (showCardNamePanel) {
+            const nameTextW = avail - namePadX * 2;
+            g.font = '400 ' + nameTextSize + 'px ' + CARD_SANS;
+            nameLines = cardWrapWords(g, cardNameReading.text, nameTextW);
+            if (nameLines.length > 3) {
+                nameTextSize = 20;
+                nameTextLh = 29;
+                g.font = '400 ' + nameTextSize + 'px ' + CARD_SANS;
+                nameLines = cardWrapWords(g, cardNameReading.text, nameTextW);
+            }
+            nameBoxH = namePadY * 2 + nameHeadH + nameHeadGap + nameLines.length * nameTextLh;
+        }
+        const nameBlockH = showCardNamePanel ? (gapOhengName + nameBoxH) : 0;
+
         const kickerH = 26;
         const storyTitleSize = 33;
         const storyTitleLh = 45;
@@ -3482,7 +3783,7 @@
         const captionH = 28;
         const captionGap = 8;
 
-        const bottomH = gapPhotoOheng + ohengH + gapOhengStory + storyH + gapStoryDisc + discH + gapDiscFoot + footH;
+        const bottomH = gapPhotoOheng + ohengH + nameBlockH + gapOhengStory + storyH + gapStoryDisc + discH + gapDiscFoot + footH;
         const roomForPhoto = CARD_BOTTOM - photoTop - bottomH - captionGap - captionH;
         let frame = Math.floor(Math.min(480, Math.max(260, roomForPhoto)));
         if (frame % 2) frame -= 1;
@@ -3571,6 +3872,37 @@
         });
         by += barH + barGap + ohengLabelH;
 
+        // ── 13b) v5.7: 성명학(발음오행) 박스 — 이름 + 요약 오행 + 한 줄 풀이 ──
+        if (showCardNamePanel) {
+            by += gapOhengName;
+            g.save();
+            cardRoundRect(g, CARD_PAD_X, by, avail, nameBoxH, 18);
+            g.fillStyle = '#F4EEE1';
+            g.fill();
+            g.strokeStyle = 'rgba(158,123,46,0.34)';
+            g.lineWidth = 1.5;
+            g.stroke();
+            g.restore();
+            const nameHeadCy = by + namePadY + nameHeadH / 2;
+            g.textAlign = 'left';
+            g.font = '600 23px ' + CARD_SANS;
+            g.fillStyle = CARD_INK_SOFT;
+            g.fillText('성명학(발음오행)', CARD_PAD_X + namePadX, nameHeadCy);
+            g.textAlign = 'right';
+            g.font = '700 23px ' + CARD_SANS;
+            g.fillStyle = CARD_GOLD_TEXT;
+            g.fillText(cardNameOheng.name + ' · ' + cardNameReading.seq, CARD_W - CARD_PAD_X - namePadX, nameHeadCy);
+            g.textAlign = 'left';
+            g.font = '400 ' + nameTextSize + 'px ' + CARD_SANS;
+            g.fillStyle = CARD_INK_SOFT;
+            let nty = by + namePadY + nameHeadH + nameHeadGap;
+            nameLines.forEach(line => {
+                g.fillText(line, CARD_PAD_X + namePadX, nty + nameTextLh / 2);
+                nty += nameTextLh;
+            });
+            by += nameBoxH;
+        }
+
         // ── 14) 이 원석에 담긴 이야기 ──
         by += gapOhengStory + bonus;
         const kickText = '이 원석에 담긴 이야기';
@@ -3634,6 +3966,9 @@
                 storyLines: storyLines.length,
                 discLines: discLines.length,
                 photoFrame: frame,
+                nameTitle: cardNameTitleText || null,
+                nameLines: nameLines.length,
+                nameBoxH: nameBoxH,
                 roomForPhoto: roomForPhoto,
                 slack: slack,
                 contentBottom: Math.round(by),
@@ -3649,7 +3984,7 @@
     let cardPrewarmTimer = null;
 
     function prescriptionCardCacheKey() {
-        return currentStoneKey + '|' + userData.birthdate + '|' + userData.gender;
+        return currentStoneKey + '|' + userData.birthdate + '|' + userData.gender + '|' + (userData.name || '');
     }
 
     function detectCardPlatform() {
